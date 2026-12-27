@@ -1,148 +1,55 @@
 {% extends 'base.html' %}
 {% load static %}
-
+{% block title %}ePitch — Tactical Arena{% endblock %}
 {% block content %}
-<div class="space-y-6">
-  
-  <!-- Hero Featured Mode Deck -->
-  <section class="relative rounded-3xl overflow-hidden glass-panel border border-[#00ff87]/30 shadow-2xl p-6 sm:p-8 bg-gradient-to-r from-[#0b1420]/90 via-[#071018]/90 to-[#05090f]/95">
-    <div class="relative z-10 max-w-2xl space-y-4">
-      <div class="flex items-center gap-2">
-        <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase bg-[#ff0055]/20 text-[#ff0055] border border-[#ff0055]/40 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-[#ff0055] animate-ping"></span>
-          WEEKEND MATCHDAY CLASH
-        </span>
-        <span class="text-xs font-mono text-[#00e5ff]">2X ELO REWARDS</span>
-      </div>
-
-      <h1 class="text-2xl sm:text-4xl font-display font-black text-white italic tracking-wide uppercase leading-tight">
-        ENTER THE <span class="text-[#00ff87]">TACTICAL ARENA</span>
-      </h1>
-
-      <p class="text-slate-300 text-sm leading-relaxed max-w-xl">
-        Compete across Android, Console & PC with zero-input latency. Deploy your custom 4-2-1-3 tactics, stream live through WebRTC spectator lobbies, and climb Division 1.
-      </p>
-
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <button class="px-6 py-3 rounded-2xl bg-[#00ff87] text-black font-display font-extrabold text-sm uppercase tracking-wider hover:bg-emerald-300 transition-all shadow-lg shadow-[#00ff87]/25 active:scale-95 cursor-pointer">
-          ENTER ARENA // QUICK MATCH
-        </button>
-        <button class="px-5 py-3 rounded-2xl glass-card bg-slate-800/60 hover:bg-slate-700/70 text-white font-display font-bold text-sm uppercase tracking-wider border border-white/10 transition-all cursor-pointer">
-          TACTICAL LAB
-        </button>
+<div class="dashboard">
+  <section class="hero-panel">
+    <div class="hero-copy">
+      <div class="hero-kickers"><span class="live-pill"><i></i> WEEKEND MATCHDAY CLASH</span><span class="eyebrow-cyan">2X ELO REWARDS</span></div>
+      <p class="eyebrow">THE NEXT MATCH STARTS HERE</p>
+      <h1>ENTER THE <span>TACTICAL ARENA</span></h1>
+      <p class="hero-description">Connect with eFootball players, build your squad, compete in tournaments and follow the live arena.</p>
+      <div class="hero-actions">
+        <button class="button button-primary" type="button" data-action="matchday">ENTER ARENA <span>↗</span></button>
+        <button class="button button-secondary" type="button" data-action="tactics">OPEN TACTICAL LAB</button>
       </div>
     </div>
+    <div class="hero-mark" aria-hidden="true"><div class="hero-ring"><span>eP</span></div><small>PLAY · BUILD · COMPETE</small></div>
   </section>
 
-  <!-- Featured Mode Cards Horizontal Deck -->
-  <section class="space-y-3">
-    <div class="flex items-center justify-between px-1">
-      <div class="flex items-center gap-2">
-        <span class="text-base">🎮</span>
-        <h2 class="font-display font-bold text-lg text-white uppercase tracking-wider">Featured Modes</h2>
-      </div>
-      <span class="text-xs font-mono text-slate-400">Android Touch-Optimized</span>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+  <section class="section-block" aria-labelledby="modes-heading">
+    <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR NEXT MOVE</p><h2 id="modes-heading">Featured modes</h2></div><span class="section-note">TOUCH-OPTIMIZED</span></div>
+    <div class="mode-grid">
       {% for mode in featured_modes %}
-        <div class="glass-card rounded-2xl p-5 border border-white/10 hover:border-[#00ff87]/50 transition-all group relative overflow-hidden bg-slate-900/60 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded uppercase" style="color: {{ mode.badge_color }}; background: {{ mode.badge_color }}22; border: 1px solid {{ mode.badge_color }}44;">
-                {{ mode.badge }}
-              </span>
-              <span class="text-xs font-mono text-slate-400">{% if mode.active_players %}
-															    {{ mode.active_players }}
-															{% elif mode.team_strength %}
-															    {{ mode.team_strength }}
-															{% elif mode.viewers %}
-															    {{ mode.viewers }}
-															{% elif mode.status %}
-															    {{ mode.status }}
-															{% endif %}
-			  </span>
-            </div>
-
-            <h3 class="font-display font-extrabold text-base text-white tracking-wide group-hover:text-[#00ff87] transition-colors">
-              {{ mode.title }}
-            </h3>
-
-            <p class="text-xs text-slate-300 leading-relaxed">
-              {{ mode.description }}
-            </p>
-          </div>
-
-          <div class="pt-4 mt-2 border-t border-white/5">
-            <button class="w-full py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider text-black bg-[#00ff87] hover:bg-emerald-300 transition-colors shadow-md shadow-[#00ff87]/15">
-              {{ mode.cta }} &rarr;
-            </button>
-          </div>
-        </div>
+      <article class="mode-card" style="--mode-accent: {{ mode.accent }};">
+        <div class="mode-card-top"><span class="mode-badge" style="--badge-color: {{ mode.badge_color }};">{{ mode.badge }}</span><span class="mode-metric">{% if mode.active_players %}{{ mode.active_players }}{% elif mode.team_strength %}{{ mode.team_strength }}{% elif mode.viewers %}{{ mode.viewers }}{% elif mode.status %}{{ mode.status }}{% endif %}</span></div>
+        <h3>{{ mode.title }}</h3>
+        <p>{{ mode.description }}</p>
+        <button class="button button-card" type="button" data-action="{% if mode.id == 'mode-matchday' %}matchday{% elif mode.id == 'mode-squad' %}tactics{% elif mode.id == 'mode-tournaments' %}tournaments{% else %}spectator{% endif %}">{{ mode.cta }} <span>→</span></button>
+      </article>
       {% endfor %}
     </div>
   </section>
 
-  <!-- Quick Squad & Live Arena Split Section -->
-  <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Active Squad Tactics Card -->
-    <div class="lg:col-span-2 glass-card rounded-3xl p-6 border border-white/10 bg-slate-900/60 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-xs font-mono text-[#00ff87] uppercase font-bold tracking-wider">CURRENT FORMATION</span>
-          <h3 class="font-display font-black text-xl text-white">4-2-1-3 Quick Counter</h3>
-        </div>
-        <span class="px-3 py-1 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-[#00ff87] font-mono font-bold text-xs">
-          3,140 TEAM OVR
-        </span>
-      </div>
-
-      <!-- Tactical Pitch Preview Window -->
-      <div class="tactical-pitch rounded-2xl h-48 sm:h-56 relative overflow-hidden border border-emerald-500/30 flex items-center justify-center">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-900/20 via-slate-950/60 to-black/90"></div>
-        <div class="relative z-10 text-center space-y-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-emerald-500/40 text-xs font-mono text-emerald-400">
-            <span>⚽ Manager: G. Gasperini</span>
-            <span>•</span>
-            <span>Synergy: Max +3</span>
-          </div>
-          <p class="text-xs text-slate-300 max-w-sm">
-            Dual Destroyer DMF pivot (Vieira / Davids) with Rummenigge & Messi front line.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Live Spectator Lobby Widget -->
-    <div class="glass-card rounded-3xl p-6 border border-white/10 bg-slate-900/60 flex flex-col justify-between space-y-4">
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#ff0055]/20 text-[#ff0055] border border-[#ff0055]/40 uppercase">
-            🔴 WEBRTC P2P LIVE
-          </span>
-          <span class="text-xs font-mono text-slate-400">342 Spectators</span>
-        </div>
-
-        <h3 class="font-display font-bold text-lg text-white">
-          Grand Final Stream
-        </h3>
-        <p class="text-xs text-slate-300">
-          Apex_Viper (PS5) vs ShadowStriker (PC) • Score: 2 - 2 (86&apos;)
-        </p>
-      </div>
-
-      <div class="space-y-2 pt-2">
-        <button class="w-full py-2.5 rounded-xl bg-[#00e5ff] text-black font-display font-bold text-xs uppercase tracking-wider hover:bg-cyan-300 transition-colors shadow-lg shadow-[#00e5ff]/20">
-          TUNE IN SPECTATOR LOBBY
-        </button>
-      </div>
-    </div>
+  <section class="feature-grid">
+    <article class="feature-panel squad-panel" id="squad">
+      <div class="section-heading compact"><div><p class="eyebrow">CURRENT FORMATION</p><h2>4-2-1-3 Quick Counter</h2></div><span class="rating-pill">3,140 TEAM OVR</span></div>
+      <div class="pitch-preview"><div class="pitch-lines"></div><div class="pitch-center"><span>⚽</span><strong>TACTICAL BOARD</strong><small>Dual DMF · Quick Counter</small></div><div class="pitch-player p1">CF</div><div class="pitch-player p2">LWF</div><div class="pitch-player p3">RWF</div><div class="pitch-player p4">AMF</div><div class="pitch-player p5">DMF</div><div class="pitch-player p6">DMF</div><div class="pitch-player p7">LB</div><div class="pitch-player p8">CB</div><div class="pitch-player p9">CB</div><div class="pitch-player p10">RB</div><div class="pitch-player p11">GK</div></div>
+      <button class="button button-secondary full-width" type="button" data-action="tactics">EDIT FORMATION</button>
+    </article>
+    <article class="feature-panel spectator-panel" id="spectator">
+      <div class="feature-topline"><span class="live-pill"><i></i> LIVE ARENA</span><span class="section-note">342 WATCHING</span></div>
+      <p class="eyebrow">FEATURED STREAM</p><h2>Grand Final Stream</h2>
+      <p class="muted-copy">Apex_Viper (PS5) vs ShadowStriker (PC)</p>
+      <div class="scoreboard"><span>APEX_VIPER</span><strong>2 : 2</strong><span>SHADOWSTRIKER</span></div>
+      <p class="stream-status"><i></i> Match in progress · 86′</p>
+      <button class="button button-cyan full-width" type="button" data-action="spectator">OPEN SPECTATOR LOBBY</button>
+    </article>
   </section>
 
+  <section class="section-block coming-soon" id="tournaments">
+    <div><p class="eyebrow">COMPETE TOGETHER</p><h2>Your next tournament belongs here.</h2><p class="muted-copy">Tournament brackets and match rooms are part of the platform roadmap. This dashboard currently uses demonstration data.</p></div>
+    <button class="button button-secondary" type="button" data-action="tournaments">EXPLORE TOURNAMENTS</button>
+  </section>
 </div>
-{% endblock %}
-
-{% block extra_js %}
-<script src="{% static 'js/home/home-ui.js' %}"></script>
-<script src="{% static 'js/home/home-controller.js' %}"></script>
 {% endblock %}
