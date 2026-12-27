@@ -18,3 +18,6 @@ staticfiles/
 
 # Test & Playwright artifacts
 .playwright-cli/
+
+# workspace
+*.geany

@@ -52,7 +52,16 @@
               <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded uppercase" style="color: {{ mode.badge_color }}; background: {{ mode.badge_color }}22; border: 1px solid {{ mode.badge_color }}44;">
                 {{ mode.badge }}
               </span>
-              <span class="text-xs font-mono text-slate-400">{{ mode.active_players|default:mode.team_strength|default:mode.viewers|default:mode.status }}</span>
+              <span class="text-xs font-mono text-slate-400">{% if mode.active_players %}
+															    {{ mode.active_players }}
+															{% elif mode.team_strength %}
+															    {{ mode.team_strength }}
+															{% elif mode.viewers %}
+															    {{ mode.viewers }}
+															{% elif mode.status %}
+															    {{ mode.status }}
+															{% endif %}
+			  </span>
             </div>
 
             <h3 class="font-display font-extrabold text-base text-white tracking-wide group-hover:text-[#00ff87] transition-colors">
