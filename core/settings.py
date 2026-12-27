@@ -58,6 +58,10 @@ ASGI_APPLICATION = "core.asgi.application"
 
 USE_MYSQL = os.environ.get("USE_MYSQL", "false").strip().lower() in ("1", "true", "yes")
 if USE_MYSQL:
+    # PyMySQL is a pure-Python MySQL driver; no Visual C++ build tools required.
+    import pymysql
+    pymysql.install_as_MySQLdb()
+
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.mysql",
         "NAME": os.environ.get("MYSQL_DATABASE", "epitch_db"),
