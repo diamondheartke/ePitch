@@ -1,8 +1,7 @@
-Django>=4.2,<4.3
-channels>=4,<5
-daphne>=4,<5
-Pillow>=9
-requests>=2.28
-python-dotenv>=1
-PyMySQL>=1
-mysqlclient>=2.1
+Django==4.2.30
+channels==4.2.2
+daphne==4.1.2
+Pillow==10.4.0
+requests==2.32.4
+python-dotenv==1.0.1
+PyMySQL==1.1.2
