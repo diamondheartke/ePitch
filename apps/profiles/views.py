@@ -2,9 +2,9 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_POST
 
 from .forms import LoginForm, PlayerProfileForm, RegisterForm
 from .models import PlayerProfile
@@ -58,11 +58,10 @@ def profile_detail(request, public_id):
     if not profile.is_public and (
         not request.user.is_authenticated or request.user.pk != profile.user_id
     ):
-        from django.http import Http404
         raise Http404
     return render(request, "profiles/detail.html", {
         "profile": profile,
-        "header_profile": header_profile(request.user),
+        "user_profile": header_profile(request.user),
         "is_owner": request.user.is_authenticated and request.user.pk == profile.user_id,
     })
 
@@ -81,5 +80,5 @@ def profile_edit(request):
     return render(request, "profiles/edit.html", {
         "form": form,
         "profile": profile,
-        "header_profile": header_profile(request.user),
+        "user_profile": header_profile(request.user),
     })
