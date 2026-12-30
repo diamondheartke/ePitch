@@ -17,7 +17,7 @@ def validate_profile_image(image):
         image_file = Image.open(image)
         width, height = image_file.size
         image_file.verify()
-    except (OSError, ValueError):
+    except (OSError, ValueError, Image.DecompressionBombError):
         raise ValidationError("Upload a valid image file.")
     finally:
         try:
