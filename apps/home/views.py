@@ -19,7 +19,7 @@ def home_dashboard(request):
             "is_guest": False,
             "player_code": profile.player_code,
             "profile_url": reverse("profiles:detail", kwargs={"public_id": profile.public_id}),
-            "avatar_url": profile.avatar.url if profile.avatar else "/static/assets/images/logos/epitch-badge-icon.svg",
+            "avatar_url": reverse("profiles:media", kwargs={"public_id": profile.public_id, "kind": "avatar"}) if profile.avatar else "/static/assets/images/logos/epitch-badge-icon.svg",
             "efootball_id": profile.efootball_id or profile.player_code,
             "division": "Player profile",
             "platform": profile.get_platform_display() if profile.platform else "Not set",
