@@ -1,55 +1,78 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}ePitch — Tactical Arena{% endblock %}
+{% block title %}Home — ePitch{% endblock %}
 {% block content %}
 <div class="dashboard">
-  <section class="hero-panel">
-    <div class="hero-copy">
-      <div class="hero-kickers"><span class="live-pill"><i></i> WEEKEND MATCHDAY CLASH</span><span class="eyebrow-cyan">2X ELO REWARDS</span></div>
-      <p class="eyebrow">THE NEXT MATCH STARTS HERE</p>
-      <h1>ENTER THE <span>TACTICAL ARENA</span></h1>
-      <p class="hero-description">Connect with eFootball players, build your squad, compete in tournaments and follow the live arena.</p>
-      <div class="hero-actions">
-        <button class="button button-primary" type="button" data-action="matchday">ENTER ARENA <span>↗</span></button>
-        <button class="button button-secondary" type="button" data-action="tactics">OPEN TACTICAL LAB</button>
+  <div class="welcome-row">
+    <div><p class="eyebrow">YOUR COMPETITIVE HUB</p><h1>Welcome back, <span>{{ user_profile.username }}</span></h1><p class="welcome-subtitle">Your next match, your next milestone. Make it count.</p></div>
+    <div class="welcome-date"><span class="status-dot"></span> THE ARENA IS OPEN</div>
+  </div>
+
+  <section class="hero-grid" aria-label="Player and featured tournament">
+    <article class="player-card">
+      <div class="player-card-top"><span class="card-kicker">PLAYER PROFILE</span><span class="verified-mark" title="ePitch member">✓</span></div>
+      <div class="player-identity">
+        <div class="player-avatar-wrap"><img src="{{ user_profile.avatar_url }}" alt="Player avatar" class="player-avatar"></div>
+        <div><h2>{{ user_profile.username }}</h2><p>{{ user_profile.division }} <span>·</span> {% if user_profile.is_guest %}Guest player{% else %}Competitive player{% endif %}</p></div>
       </div>
-    </div>
-    <div class="hero-mark" aria-hidden="true"><div class="hero-ring"><span>eP</span></div><small>PLAY · BUILD · COMPETE</small></div>
-  </section>
-
-  <section class="section-block" aria-labelledby="modes-heading">
-    <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR NEXT MOVE</p><h2 id="modes-heading">Featured modes</h2></div><span class="section-note">TOUCH-OPTIMIZED</span></div>
-    <div class="mode-grid">
-      {% for mode in featured_modes %}
-      <article class="mode-card" style="--mode-accent: {{ mode.accent }};">
-        <div class="mode-card-top"><span class="mode-badge" style="--badge-color: {{ mode.badge_color }};">{{ mode.badge }}</span><span class="mode-metric">{% if mode.active_players %}{{ mode.active_players }}{% elif mode.team_strength %}{{ mode.team_strength }}{% elif mode.viewers %}{{ mode.viewers }}{% elif mode.status %}{{ mode.status }}{% endif %}</span></div>
-        <h3>{{ mode.title }}</h3>
-        <p>{{ mode.description }}</p>
-        <button class="button button-card" type="button" data-action="{% if mode.id == 'mode-matchday' %}matchday{% elif mode.id == 'mode-squad' %}tactics{% elif mode.id == 'mode-tournaments' %}tournaments{% else %}spectator{% endif %}">{{ mode.cta }} <span>→</span></button>
-      </article>
-      {% endfor %}
-    </div>
-  </section>
-
-  <section class="feature-grid">
-    <article class="feature-panel squad-panel" id="squad">
-      <div class="section-heading compact"><div><p class="eyebrow">CURRENT FORMATION</p><h2>4-2-1-3 Quick Counter</h2></div><span class="rating-pill">3,140 TEAM OVR</span></div>
-      <div class="pitch-preview"><div class="pitch-lines"></div><div class="pitch-center"><span>⚽</span><strong>TACTICAL BOARD</strong><small>Dual DMF · Quick Counter</small></div><div class="pitch-player p1">CF</div><div class="pitch-player p2">LWF</div><div class="pitch-player p3">RWF</div><div class="pitch-player p4">AMF</div><div class="pitch-player p5">DMF</div><div class="pitch-player p6">DMF</div><div class="pitch-player p7">LB</div><div class="pitch-player p8">CB</div><div class="pitch-player p9">CB</div><div class="pitch-player p10">RB</div><div class="pitch-player p11">GK</div></div>
-      <button class="button button-secondary full-width" type="button" data-action="tactics">EDIT FORMATION</button>
+      <div class="player-stats">
+        <div><small>RATING</small><strong>{{ user_profile.rating }} <span class="trend-up">↗</span></strong></div>
+        <div><small>GP BALANCE</small><strong><i class="gp-coin">G</i> {{ user_profile.gp_currency }}</strong></div>
+      </div>
+      <a class="outline-button" href="/admin/">View account <span>→</span></a>
     </article>
-    <article class="feature-panel spectator-panel" id="spectator">
-      <div class="feature-topline"><span class="live-pill"><i></i> LIVE ARENA</span><span class="section-note">342 WATCHING</span></div>
-      <p class="eyebrow">FEATURED STREAM</p><h2>Grand Final Stream</h2>
-      <p class="muted-copy">Apex_Viper (PS5) vs ShadowStriker (PC)</p>
-      <div class="scoreboard"><span>APEX_VIPER</span><strong>2 : 2</strong><span>SHADOWSTRIKER</span></div>
-      <p class="stream-status"><i></i> Match in progress · 86′</p>
-      <button class="button button-cyan full-width" type="button" data-action="spectator">OPEN SPECTATOR LOBBY</button>
+
+    <article class="tournament-hero">
+      <img class="tournament-image" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1500&q=85" alt="" aria-hidden="true">
+      <div class="tournament-shade"></div>
+      <div class="tournament-content">
+        <span class="featured-label"><i></i> FEATURED TOURNAMENT</span>
+        <p class="tournament-overline">THE ROAD TO GLORY</p>
+        <h2>ePitch Championship<br><span>Season 1</span></h2>
+        <div class="tournament-meta"><span>▣ Registration details coming soon</span><span>♜ Community event</span></div>
+        <button class="primary-button" type="button" data-action="tournaments">Explore tournament <span>→</span></button>
+      </div>
+      <div class="tournament-stamp" aria-hidden="true"><span>EP</span><small>CHAMPIONSHIP</small></div>
     </article>
   </section>
 
-  <section class="section-block coming-soon" id="tournaments">
-    <div><p class="eyebrow">COMPETE TOGETHER</p><h2>Your next tournament belongs here.</h2><p class="muted-copy">Tournament brackets and match rooms are part of the platform roadmap. This dashboard currently uses demonstration data.</p></div>
-    <button class="button button-secondary" type="button" data-action="tournaments">EXPLORE TOURNAMENTS</button>
+  <section class="dashboard-lower">
+    <article class="dashboard-card match-card">
+      <div class="section-title-row"><div><p class="eyebrow">ON THE FIXTURE LIST</p><h2>Upcoming match</h2></div><span class="preview-pill">COMMUNITY PREVIEW</span></div>
+      <div class="match-countdown"><span class="countdown-dot"></span><span data-countdown data-target="2027-01-02T18:00:00+03:00">Next fixture · TBC</span></div>
+      <div class="versus-row">
+        <div class="team"><div class="team-crest home-crest">EP</div><strong>ePitch FC</strong><small>HOME</small></div>
+        <div class="versus">VS</div>
+        <div class="team"><div class="team-crest away-crest">RM</div><strong>Realmadrid FC</strong><small>AWAY</small></div>
+      </div>
+      <button class="primary-button match-button" type="button" data-action="match-details">View match details <span>→</span></button>
+      <p class="data-note">Illustrative fixture · Match scheduling is not connected yet.</p>
+    </article>
+
+    <article class="dashboard-card activity-card">
+      <div class="section-title-row"><div><p class="eyebrow">AROUND YOUR NETWORK</p><h2>Activity feed</h2></div><button class="text-link" type="button" data-action="activity">See all <span>→</span></button></div>
+      <div class="activity-list">
+        <div class="activity-item"><span class="activity-icon trophy-icon">♜</span><div><strong>Welcome to ePitch</strong><p>Your competitive journey starts here.</p><small>Just now</small></div></div>
+        <div class="activity-item"><span class="activity-icon squad-icon">♟</span><div><strong>Find your squad</strong><p>Connect with players and build your lineup.</p><small>Community</small></div></div>
+        <div class="activity-item"><span class="activity-icon highlight-icon">▶</span><div><strong>Share your best moments</strong><p>Show the community your match highlights.</p><small>Highlights</small></div></div>
+      </div>
+      <p class="data-note">Your personal activity feed will appear here as account events become available.</p>
+    </article>
+  </section>
+
+  <section class="community-strip">
+    <div class="community-emblem">◎</div><div><p class="eyebrow">MORE THAN A MATCH</p><h2>Find your people. Build your legacy.</h2><p>Discover players, share tactics and compete with the eFootball community.</p></div><button type="button" class="outline-button" data-action="community">Explore ePitch <span>→</span></button>
   </section>
 </div>
+
+<dialog class="appearance-dialog" data-appearance-dialog>
+  <div class="appearance-header"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Appearance settings</h2><p>Choose the atmosphere of your arena.</p></div><button type="button" class="icon-button dialog-close" data-close-appearance aria-label="Close">×</button></div>
+  <div class="theme-options">
+    <button class="theme-option selected" type="button" data-theme-choice="elite-arena"><span class="theme-preview preview-elite"><i></i><b></b><em></em></span><strong>Elite Arena</strong><small>Dark esports · Electric green</small><span class="theme-selected">✓ Selected</span></button>
+    <button class="theme-option" type="button" data-theme-choice="tactical-club"><span class="theme-preview preview-tactical"><i></i><b></b><em></em></span><strong>Tactical Club</strong><small>Clean football · Forest green</small><span class="theme-selected">Select theme</span></button>
+    <button class="theme-option" type="button" data-theme-choice="nextgen-broadcast"><span class="theme-preview preview-nextgen"><i></i><b></b><em></em></span><strong>NextGen Broadcast</strong><small>Futuristic · Purple and cyan</small><span class="theme-selected">Select theme</span></button>
+    <button class="theme-option" type="button" data-theme-choice="pro-edge"><span class="theme-preview preview-pro"><i></i><b></b><em></em></span><strong>Pro Edge</strong><small>Premium · Charcoal and orange</small><span class="theme-selected">Select theme</span></button>
+  </div>
+  <p class="appearance-footnote">Your selection is saved on this device.</p>
+</dialog>
 {% endblock %}

@@ -1,0 +1,31 @@
+{% load static %}
+<aside class="sidebar" id="main-sidebar">
+  <div class="sidebar-brand">
+    <img src="{% static 'assets/images/logos/epitch-badge-icon.svg' %}" alt="" width="34" height="34">
+    <div><strong>ePitch</strong><small>THE FOOTBALL NETWORK</small></div>
+  </div>
+  <div class="sidebar-label">MENU</div>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a class="side-link active" href="{% url 'home:index' %}"><span>⌂</span>Home</a>
+    <button class="side-link" type="button" data-action="discover"><span>⌕</span>Discover</button>
+    <button class="side-link" type="button" data-action="tournaments"><span>♜</span>Tournaments</button>
+    <button class="side-link" type="button" data-action="squads"><span>♟</span>Squads</button>
+    <button class="side-link" type="button" data-action="highlights"><span>▣</span>Highlights</button>
+  </nav>
+  <button class="sidebar-more" type="button" data-more-toggle aria-expanded="false"><span>MORE</span><span class="more-chevron">⌄</span></button>
+  <nav class="side-nav secondary-nav" data-more-menu hidden aria-label="More navigation">
+    <button class="side-link" type="button" data-action="leaderboards"><span>♛</span>Leaderboards</button>
+    <button class="side-link" type="button" data-action="friends"><span>♧</span>Friends</button>
+    <button class="side-link" type="button" data-action="messages"><span>▤</span>Messages</button>
+    <button class="side-link" type="button" data-action="community"><span>◎</span>Community</button>
+    <button class="side-link" type="button" data-open-appearance><span>⚙</span>Settings</button>
+  </nav>
+  <div class="sidebar-spacer"></div>
+  <section class="sidebar-promo">
+    <div class="promo-orb">♛</div>
+    <strong>Play. Compete.<br>Grow together.</strong>
+    <p>Your next great match starts with the community.</p>
+    <button type="button" data-action="community">Explore community <span>→</span></button>
+  </section>
+  <div class="sidebar-footer"><span class="status-dot"></span> ePitch community <span class="footer-version">BETA</span></div>
+</aside>
