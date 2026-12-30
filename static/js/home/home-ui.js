@@ -54,6 +54,7 @@
     try {
       const saved = localStorage.getItem("epitch_theme");
       if (saved) setTheme(saved);
+      else setTheme("elite-arena");
     } catch (_) {}
 
     document.addEventListener("click", (event) => {
@@ -72,10 +73,8 @@
         return;
       }
       const themeChoice = target.closest("[data-theme-choice]");
-      if (themeChoice) {
-        setTheme(themeChoice.dataset.themeChoice);
-        return;
-      }
+      if (themeChoice) { setTheme(themeChoice.dataset.themeChoice); return; }
+
       if (target.closest("[data-profile-toggle]")) {
         const menu = document.querySelector("[data-profile-menu]");
         const trigger = document.querySelector("[data-profile-toggle]");
@@ -117,21 +116,5 @@
         document.querySelector("[data-profile-toggle]")?.setAttribute("aria-expanded", "false");
       }
     });
-
-    const countdown = document.querySelector("[data-countdown]");
-    if (countdown) {
-      const target = new Date(countdown.dataset.target).getTime();
-      const update = () => {
-        if (!Number.isFinite(target)) return;
-        const distance = target - Date.now();
-        if (distance <= 0) { countdown.textContent = "Fixture time has passed · schedule TBC"; return; }
-        const days = Math.floor(distance / 86400000);
-        const hours = Math.floor((distance % 86400000) / 3600000);
-        const minutes = Math.floor((distance % 3600000) / 60000);
-        countdown.textContent = days ? `Starts in ${days}d ${hours}h` : `Starts in ${hours}h ${minutes}m`;
-      };
-      update();
-      window.setInterval(update, 60000);
-    }
   });
 })();
