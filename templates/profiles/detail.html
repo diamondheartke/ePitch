@@ -5,12 +5,12 @@
 {% block content %}
 <div class="profile-page">
   <section class="profile-cover">
-    {% if profile.cover_photo %}<img src="{{ profile.cover_photo.url }}" alt="" class="profile-cover-image">{% else %}<div class="profile-cover-placeholder"><span>ePITCH PLAYER</span></div>{% endif %}
+    {% if profile.cover_photo %}<img src="{% url 'profiles:media' profile.public_id 'cover' %}" alt="" class="profile-cover-image">{% else %}<div class="profile-cover-placeholder"><span>ePITCH PLAYER</span></div>{% endif %}
     <div class="profile-cover-shade"></div>
   </section>
   <section class="profile-main-card">
     <div class="profile-avatar-frame">
-      {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="{{ profile.public_name }} avatar">{% else %}<img src="{% static 'assets/images/logos/epitch-badge-icon.svg' %}" alt="Default ePitch avatar">{% endif %}
+      {% if profile.avatar %}<img src="{% url 'profiles:media' profile.public_id 'avatar' %}" alt="{{ profile.public_name }} avatar">{% else %}<img src="{% static 'assets/images/logos/epitch-badge-icon.svg' %}" alt="Default ePitch avatar">{% endif %}
     </div>
     <div class="profile-heading">
       <div><p class="profile-kicker">PLAYER PROFILE</p><h1>{{ profile.public_name }}</h1><p class="profile-code">{{ profile.player_code }} <span>·</span> Member since {{ profile.created_at|date:"M Y" }}</p></div>
