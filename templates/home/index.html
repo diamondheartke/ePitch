@@ -13,13 +13,17 @@
       <div class="player-card-top"><span class="card-kicker">PLAYER PROFILE</span><span class="verified-mark" title="ePitch member">✓</span></div>
       <div class="player-identity">
         <div class="player-avatar-wrap"><img src="{{ user_profile.avatar_url }}" alt="Player avatar" class="player-avatar"></div>
-        <div><h2>{{ user_profile.username }}</h2><p>{{ user_profile.division }} <span>·</span> {% if user_profile.is_guest %}Guest player{% else %}Competitive player{% endif %}</p></div>
+        <div><h2>{{ user_profile.username }}</h2><p>{{ user_profile.division }} <span>·</span> {% if user_profile.is_guest %}Guest player{% else %}ePitch player{% endif %}</p></div>
       </div>
       <div class="player-stats">
-        <div><small>RATING</small><strong>{% if user_profile.rating %}{{ user_profile.rating }}{% else %}—{% endif %} <span class="trend-up">{% if user_profile.rating %}↗{% endif %}</span></strong></div>
-        <div><small>GP BALANCE</small><strong>{% if user_profile.gp_currency %}<i class="gp-coin">G</i> {{ user_profile.gp_currency }}{% else %}—{% endif %}</strong></div>
+        <div><small>PLAYER ID</small><strong>{{ user_profile.player_code|default:"GUEST" }}</strong></div>
+        <div><small>PLATFORM</small><strong>{{ user_profile.platform|default:"Not set" }}</strong></div>
       </div>
-      <button class="outline-button profile-card-action" type="button" data-action="profile">View profile <span>→</span></button>
+      {% if user_profile.is_guest %}
+      <a class="outline-button profile-card-action" href="{% url 'profiles:register' %}">Create your profile <span>→</span></a>
+      {% else %}
+      <a class="outline-button profile-card-action" href="{{ user_profile.profile_url }}">View profile <span>→</span></a>
+      {% endif %}
     </article>
 
     <article class="tournament-hero">

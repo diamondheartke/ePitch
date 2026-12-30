@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Edit player profile — ePitch{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
+{% block content %}
+<div class="profile-form-page">
+  <div class="profile-form-heading"><p class="profile-kicker">PLAYER IDENTITY</p><h1>Build your player profile</h1><p>Give the community a name, face and story to recognise.</p></div>
+  <div class="profile-id-banner"><span>YOUR UNIQUE PLAYER ID</span><strong>{{ profile.player_code }}</strong><small>Permanent ID · Your display name can be changed without changing this ID.</small></div>
+  <form method="post" enctype="multipart/form-data" class="profile-form-card">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="profile-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="profile-form-section"><h2>Player information</h2>
+      {% for field in form %}
+        {% if field.name != "avatar" and field.name != "cover_photo" and field.name != "is_public" %}
+        <div class="profile-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="profile-form-section"><h2>Profile artwork</h2><p class="profile-muted">Use JPG, PNG or WebP images up to 5 MB each. Maximum dimensions: 4096 × 4096.</p>
+      {% for field in form %}
+        {% if field.name == "avatar" or field.name == "cover_photo" %}
+        <div class="profile-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.value %}<small>Current image is saved. Choose a new file to replace it.</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="profile-visibility-field">{{ form.is_public }}<label for="{{ form.is_public.id_for_label }}">Make my profile visible to other ePitch players</label>{% for error in form.is_public.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+    <div class="profile-form-actions"><a href="{% url 'home:index' %}" class="profile-secondary-button">Cancel</a><button class="profile-primary-button" type="submit">Save profile <span>→</span></button></div>
+  </form>
+</div>
+{% endblock %}

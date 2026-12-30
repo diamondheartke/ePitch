@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ profile.public_name }} — ePitch{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
+{% block content %}
+<div class="profile-page">
+  <section class="profile-cover">
+    {% if profile.cover_photo %}<img src="{% url 'profiles:media' profile.public_id 'cover' %}" alt="" class="profile-cover-image">{% else %}<div class="profile-cover-placeholder"><span>ePITCH PLAYER</span></div>{% endif %}
+    <div class="profile-cover-shade"></div>
+  </section>
+  <section class="profile-main-card">
+    <div class="profile-avatar-frame">
+      {% if profile.avatar %}<img src="{% url 'profiles:media' profile.public_id 'avatar' %}" alt="{{ profile.public_name }} avatar">{% else %}<img src="{% static 'assets/images/logos/epitch-badge-icon.svg' %}" alt="Default ePitch avatar">{% endif %}
+    </div>
+    <div class="profile-heading">
+      <div><p class="profile-kicker">PLAYER PROFILE</p><h1>{{ profile.public_name }}</h1><p class="profile-code">{{ profile.player_code }} <span>·</span> Member since {{ profile.created_at|date:"M Y" }}</p></div>
+      {% if is_owner %}<a class="profile-primary-button" href="{% url 'profiles:edit' %}">Edit profile <span>↗</span></a>{% endif %}
+    </div>
+    <div class="profile-info-grid">
+      <article class="profile-info-panel profile-bio"><h2>About player</h2>{% if profile.bio %}<p>{{ profile.bio|linebreaksbr }}</p>{% else %}<p class="profile-muted">This player hasn't added a bio yet.</p>{% endif %}</article>
+      <article class="profile-info-panel"><h2>Player details</h2>
+        <dl class="profile-details">
+          <div><dt>eFootball ID</dt><dd>{% if profile.efootball_id %}{{ profile.efootball_id }}{% else %}Not added{% endif %}</dd></div>
+          <div><dt>Platform</dt><dd>{% if profile.get_platform_display %}{{ profile.get_platform_display }}{% else %}Not set{% endif %}</dd></div>
+          <div><dt>Country</dt><dd>{% if profile.country %}{{ profile.country }}{% else %}Not set{% endif %}</dd></div>
+          <div><dt>Visibility</dt><dd>{% if profile.is_public %}Public profile{% else %}Private profile{% endif %}</dd></div>
+        </dl>
+      </article>
+    </div>
+    {% if is_owner %}<p class="profile-owner-note">This is your public player card. Your login email and password are never shown here.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

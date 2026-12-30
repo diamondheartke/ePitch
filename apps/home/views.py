@@ -3,52 +3,48 @@ from django import get_version
 from django.db import connection
 from django.http import JsonResponse
 from django.shortcuts import render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_GET
 
-from apps.accounts.models import PlayerProfile, PlayerStats
+from apps.profiles.models import PlayerProfile
 
 
 def home_dashboard(request):
-    """Render the dashboard using the signed-in player's saved profile."""
+    """Render the dashboard with real identity data and honest guest defaults."""
     if request.user.is_authenticated:
-        try:
-            profile = request.user.player_profile
-        except PlayerProfile.DoesNotExist:
-            profile = None
-
-        try:
-            stats = profile.stats if profile else None
-        except PlayerStats.DoesNotExist:
-            stats = None
-
+        profile, _ = PlayerProfile.objects.get_or_create(user=request.user)
         user_profile = {
-            "username": profile.display_name if profile else request.user.username,
+            "username": profile.public_name,
             "is_guest": False,
-            "efootball_id": (profile.efootball_id if profile and profile.efootball_id else "ID pending"),
-            "avatar_url": (profile.avatar.url if profile and profile.avatar else
-                           "/static/assets/images/logos/epitch-badge-icon.svg"),
-            "division": profile.region if profile and profile.region else "Division not set",
-            "rating": stats.rating if stats else None,
-            "win_rate": f"{stats.win_rate}%" if stats and stats.matches_played else None,
-            "gp_currency": stats.gp_balance if stats else None,
-            "ep_points": stats.ep_points if stats else None,
-            "energy": stats.energy if stats else 100,
-            "max_energy": 100,
-        }
-    else:
-        user_profile = {
-            "username": "Guest player",
-            "is_guest": True,
-            "efootball_id": "Sign in to create your player ID",
-            "avatar_url": "/static/assets/images/logos/epitch-badge-icon.svg",
-            "division": "Guest access",
+            "player_code": profile.player_code,
+            "profile_url": reverse("profiles:detail", kwargs={"public_id": profile.public_id}),
+            "avatar_url": reverse("profiles:media", kwargs={"public_id": profile.public_id, "kind": "avatar"}) if profile.avatar else "/static/assets/images/logos/epitch-badge-icon.svg",
+            "efootball_id": profile.efootball_id or profile.player_code,
+            "division": "Player profile",
+            "platform": profile.get_platform_display() if profile.platform else "Not set",
             "rating": None,
             "win_rate": None,
             "gp_currency": None,
             "ep_points": None,
-            "energy": 100,
-            "max_energy": 100,
+            "energy": None,
+            "max_energy": None,
+        }
+    else:
+        user_profile = {
+            "username": "Guest",
+            "is_guest": True,
+            "player_code": "GUEST",
+            "avatar_url": "/static/assets/images/logos/epitch-badge-icon.svg",
+            "efootball_id": "Sign in to create your player ID",
+            "division": "Guest",
+            "platform": "Not set",
+            "rating": None,
+            "win_rate": None,
+            "gp_currency": None,
+            "ep_points": None,
+            "energy": None,
+            "max_energy": None,
         }
 
     featured_modes = [
@@ -57,14 +53,14 @@ def home_dashboard(request):
             "badge": "LIVE EVENT", "badge_color": "#ff0055",
             "description": "Competitive matchmaking and weekend double Elo rewards.",
             "accent": "#00ff87", "cta": "ENTER ARENA",
-            "active_players": "12,480 Online",
+            "active_players": "Community mode",
         },
         {
             "id": "mode-squad", "title": "TACTICAL SQUAD LAB",
             "badge": "META 4-2-1-3", "badge_color": "#00e5ff",
             "description": "Explore formations, player chemistry and custom tactics.",
             "accent": "#00e5ff", "cta": "EDIT FORMATION",
-            "team_strength": "3,140 OVR",
+            "team_strength": "Planning",
         },
         {
             "id": "mode-tournaments", "title": "MASTERS CUP",
@@ -78,7 +74,7 @@ def home_dashboard(request):
             "badge": "LIVE", "badge_color": "#ff0055",
             "description": "Follow live match broadcasts and community events.",
             "accent": "#00ff87", "cta": "SPECTATE NOW",
-            "viewers": "342 Watching",
+            "viewers": "Coming soon",
         },
     ]
     return render(request, "home/index.html", {

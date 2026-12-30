@@ -128,6 +128,19 @@ manage.py   Django management entry point
 requirements.txt
 ```
 
+## Player profiles
+
+The profile system provides public UUID-based player IDs, editable display names and player details, avatar and cover-photo uploads, profile visibility controls, and authenticated profile editing. The public UUID is stable even if a player changes their display name. Account registration and login use Django's built-in password hashing and password validators.
+
+After pulling profile-system changes into an existing checkout, apply the new database migration:
+
+```bash
+python manage.py migrate
+python manage.py test apps.profiles
+```
+
+Profile media is stored under `MEDIA_ROOT`. Profile images are delivered through permission-aware Django routes, so private-profile images are not exposed by a public `/media/` directory. Do not configure your production web server or object storage to bypass those access checks; use private storage and authenticated delivery or short-lived signed URLs.
+
 ## Development status
 
 ePitch is an evolving project. Some concepts represented in prototype components or the roadmap are not yet implemented as complete, production-ready Django features. The roadmap is the planning source of truth for intended development, not a feature-availability checklist.

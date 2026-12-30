@@ -15,6 +15,7 @@ venv/
 env/
 *.sqlite3
 staticfiles/
+media/
 
 # Test & Playwright artifacts
 .playwright-cli/

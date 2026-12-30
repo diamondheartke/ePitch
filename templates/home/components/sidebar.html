@@ -7,6 +7,7 @@
   <div class="sidebar-label">MENU</div>
   <nav class="side-nav" aria-label="Main navigation">
     <a class="side-link active" href="{% url 'home:index' %}"><span>⌂</span>Home</a>
+    {% if user.is_authenticated %}<a class="side-link" href="{{ user_profile.profile_url }}"><span>◉</span>My profile</a>{% endif %}
     <button class="side-link" type="button" data-action="discover"><span>⌕</span>Discover</button>
     <button class="side-link" type="button" data-action="tournaments"><span>♜</span>Tournaments</button>
     <button class="side-link" type="button" data-action="squads"><span>♟</span>Squads</button>
