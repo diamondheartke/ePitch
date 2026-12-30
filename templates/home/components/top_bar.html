@@ -1,20 +1,36 @@
 {% load static %}
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="{% url 'home:index' %}" aria-label="ePitch home"><img src="{% static 'assets/images/logos/epitch-logo.svg' %}" alt="ePitch Tactical Arena"></a>
-    <div class="account-metrics">
-      <span class="metric-chip"><b>⚡</b> {{ user_profile.energy }}/{{ user_profile.max_energy }}</span>
-      <span class="metric-chip metric-gp"><b>G</b> {{ user_profile.gp_currency }}</span>
-      <span class="metric-chip metric-ep">◈ {{ user_profile.ep_points }} EP</span>
-    </div>
-    <div class="profile-area">
-      {% if user_profile.is_guest %}
-      <span class="guest-label">GUEST MODE</span>
-      <button class="button button-small button-primary" type="button" data-action="login">SIGN IN / JOIN</button>
-      {% else %}
-      <span class="profile-name">{{ user_profile.username }}</span>
-      <span class="profile-division">{{ user_profile.division }}</span>
-      {% endif %}
+    <button class="mobile-menu-toggle icon-button" type="button" aria-label="Open navigation" aria-expanded="false" data-open-drawer>☰</button>
+    <a class="brand" href="{% url 'home:index' %}" aria-label="ePitch home">
+      <img src="{% static 'assets/images/logos/epitch-logo.svg' %}" alt="ePitch">
+    </a>
+    <label class="global-search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" placeholder="Search players, tournaments..." aria-label="Search players and tournaments">
+      <kbd>⌘ K</kbd>
+    </label>
+    <div class="topbar-actions">
+      <button class="icon-button notification-button" type="button" aria-label="Notifications" data-action="notifications">♧<i></i></button>
+      <div class="profile-menu-wrap">
+        <button class="profile-trigger" type="button" data-profile-toggle aria-expanded="false">
+          <img src="{{ user_profile.avatar_url }}" alt="" class="top-avatar">
+          <span class="profile-trigger-copy">
+            <strong>{{ user_profile.username }}</strong>
+            <small>{% if user_profile.is_guest %}Guest account{% else %}{{ user_profile.division }}{% endif %}</small>
+          </span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="profile-dropdown" data-profile-menu hidden>
+          <div class="dropdown-user"><strong>{{ user_profile.username }}</strong><small>{{ user_profile.efootball_id }}</small></div>
+          <button type="button" data-action="profile">◉ <span>View profile</span></button>
+          <button type="button" data-open-appearance>◐ <span>Appearance settings</span></button>
+          {% if user_profile.is_guest %}
+          <button type="button" data-action="login">↗ <span>Sign in / Join</span></button>
+          {% endif %}
+          <a href="/admin/">⚙ <span>Platform admin</span></a>
+        </div>
+      </div>
     </div>
   </div>
 </header>

@@ -16,13 +16,13 @@ def home_dashboard(request):
             "is_guest": False,
             "efootball_id": getattr(request.user, "efootball_id", "EP-PLAYER"),
             "avatar_url": "/static/assets/images/logos/epitch-badge-icon.svg",
-            "division": "Division 1",
-            "rating": 1940,
-            "win_rate": "68%",
-            "gp_currency": 420000,
-            "ep_points": 1850,
-            "energy": 100,
-            "max_energy": 100,
+            "division": getattr(request.user, "division", "Division not set"),
+            "rating": getattr(request.user, "rating", None),
+            "win_rate": getattr(request.user, "win_rate", None),
+            "gp_currency": getattr(request.user, "gp_currency", None),
+            "ep_points": getattr(request.user, "ep_points", None),
+            "energy": getattr(request.user, "energy", 100),
+            "max_energy": getattr(request.user, "max_energy", 100),
         }
     else:
         user_profile = {
@@ -70,7 +70,7 @@ def home_dashboard(request):
         },
     ]
     return render(request, "home/index.html", {
-        "page_title": "ePitch — Tactical Arena",
+        "page_title": "ePitch — The eFootball Community",
         "user_profile": user_profile,
         "featured_modes": featured_modes,
         "active_tab": "home",

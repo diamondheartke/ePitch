@@ -6,25 +6,115 @@
     node.textContent = message;
     node.classList.add("visible");
     window.clearTimeout(window.__epitchToastTimer);
-    window.__epitchToastTimer = window.setTimeout(() => node.classList.remove("visible"), 2800);
+    window.__epitchToastTimer = window.setTimeout(() => node.classList.remove("visible"), 3000);
   };
   window.ePitchUI = { toast };
-  document.addEventListener("click", (event) => {
-    const control = event.target.closest("[data-action]");
-    if (!control) return;
-    const action = control.dataset.action;
-    const messages = {
-      home: "You are already on the ePitch home dashboard.",
-      matchday: "Matchday matchmaking is a planned feature and is not connected yet.",
-      tactics: "The interactive squad editor is not connected in this Django dashboard yet.",
-      tournaments: "Tournament registration and brackets are coming in a future release.",
-      spectator: "Live streaming is a planned feature; no stream is connected yet.",
-      login: "Account registration is not enabled yet. You are browsing as a guest."
-    };
-    if (messages[action]) {
-      event.preventDefault();
-      toast(messages[action]);
-      document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.action === action));
-    }
+
+  const messages = {
+    discover: "Player discovery is not connected to the Django backend yet.",
+    tournaments: "Tournament listings and registration are not connected yet.",
+    squads: "Squad management is not connected to this dashboard yet.",
+    tactics: "The squad editor is not connected in this Django dashboard yet.",
+    highlights: "Highlight uploads will appear here when that feature is enabled.",
+    leaderboards: "Leaderboards are not available yet.",
+    friends: "Your friends list will appear here when social connections are enabled.",
+    messages: "Messaging is not connected yet.",
+    community: "Community spaces are being prepared.",
+    activity: "Your personal activity history will appear here as events are recorded.",
+    notifications: "You are all caught up. There are no new notifications.",
+    profile: "Your account profile page is not connected yet.",
+    login: "Account registration is not enabled yet. You are browsing as a guest.",
+    "match-details": "This is an illustrative fixture. Match scheduling is not connected yet."
+  };
+
+  const openAppearance = () => {
+    const dialog = document.querySelector("[data-appearance-dialog]");
+    if (dialog && !dialog.open) dialog.showModal();
+  };
+  const closeDrawer = () => {
+    document.querySelector(".sidebar")?.classList.remove("drawer-open");
+    document.querySelector(".mobile-scrim")?.classList.remove("visible");
+    document.querySelector("[data-open-drawer]")?.setAttribute("aria-expanded", "false");
+  };
+  const setTheme = (theme) => {
+    const allowed = ["elite-arena", "tactical-club", "nextgen-broadcast", "pro-edge"];
+    if (!allowed.includes(theme)) return;
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("epitch_theme", theme); } catch (_) {}
+    document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+      const active = button.dataset.themeChoice === theme;
+      button.classList.toggle("selected", active);
+      const label = button.querySelector(".theme-selected");
+      if (label) label.textContent = active ? "✓ Selected" : "Select theme";
+    });
+    toast(theme.replaceAll("-", " ") + " theme applied.");
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    try {
+      const saved = localStorage.getItem("epitch_theme");
+      if (saved) setTheme(saved);
+      else setTheme("elite-arena");
+    } catch (_) {}
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      if (target.closest("[data-open-appearance]")) {
+        event.preventDefault();
+        openAppearance();
+        closeDrawer();
+        document.querySelector("[data-profile-menu]")?.setAttribute("hidden", "");
+        return;
+      }
+      if (target.closest("[data-close-appearance]")) {
+        document.querySelector("[data-appearance-dialog]")?.close();
+        return;
+      }
+      const themeChoice = target.closest("[data-theme-choice]");
+      if (themeChoice) { setTheme(themeChoice.dataset.themeChoice); return; }
+
+      if (target.closest("[data-profile-toggle]")) {
+        const menu = document.querySelector("[data-profile-menu]");
+        const trigger = document.querySelector("[data-profile-toggle]");
+        if (menu) {
+          const willOpen = menu.hasAttribute("hidden");
+          menu.toggleAttribute("hidden", !willOpen);
+          trigger?.setAttribute("aria-expanded", String(willOpen));
+        }
+        return;
+      }
+      if (target.closest("[data-more-toggle]")) {
+        const trigger = target.closest("[data-more-toggle]");
+        const menu = document.querySelector("[data-more-menu]");
+        const expanded = trigger.getAttribute("aria-expanded") !== "true";
+        trigger.setAttribute("aria-expanded", String(expanded));
+        if (menu) menu.hidden = !expanded;
+        return;
+      }
+      if (target.closest("[data-open-drawer]")) {
+        document.querySelector(".sidebar")?.classList.add("drawer-open");
+        document.querySelector(".mobile-scrim")?.classList.add("visible");
+        target.closest("[data-open-drawer]")?.setAttribute("aria-expanded", "true");
+        return;
+      }
+      if (target.closest("[data-close-drawer]")) { closeDrawer(); return; }
+
+      const actionControl = target.closest("[data-action]");
+      if (actionControl) {
+        const action = actionControl.dataset.action;
+        if (messages[action]) {
+          event.preventDefault();
+          toast(messages[action]);
+          document.querySelectorAll(".side-link").forEach((item) => item.classList.toggle("active", item === actionControl));
+          closeDrawer();
+        }
+      }
+      if (!target.closest(".profile-menu-wrap")) {
+        document.querySelector("[data-profile-menu]")?.setAttribute("hidden", "");
+        document.querySelector("[data-profile-toggle]")?.setAttribute("aria-expanded", "false");
+      }
+    });
   });
 })();
