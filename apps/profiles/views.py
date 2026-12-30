@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
-from django.http import FileResponse, Http404, HttpResponse
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from PIL import Image
@@ -71,11 +71,11 @@ def profile_media(request, public_id, kind):
             with Image.open(probe) as image:
                 image_format = image.format
         stream = image_field.open("rb")
-    except (OSError, ValueError):
+    except (OSError, ValueError, Image.DecompressionBombError):
         raise Http404
 
     content_type = Image.MIME.get(image_format, "application/octet-stream")
-    cache_control = "public, max-age=3600" if profile.is_public else "private, no-store"
+    cache_control = "private, no-store"
     return FileResponse(
         stream,
         content_type=content_type,
