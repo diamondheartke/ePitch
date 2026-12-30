@@ -36,16 +36,18 @@ A new or existing user can complete the implemented account journey without erro
 
 ### Milestones
 
-- [ ] Define a player profile model linked to the account model.
-- [ ] Add profile fields such as username/display name, avatar, biography, eFootball ID, and preferred platform where appropriate.
-- [ ] Build profile viewing and editing pages.
-- [ ] Add public player profile routes with appropriate privacy boundaries.
+- [x] Define a player profile model linked to the account model.
+- [x] Add profile fields for display name, avatar, cover photo, biography, eFootball ID, preferred platform, and country.
+- [x] Build profile viewing and editing pages.
+- [x] Add public player profile routes with privacy boundaries and UUID-based public IDs.
 - [ ] Add player search or discovery.
 - [ ] Add follow/connect functionality if it supports the community experience.
 
+**Implementation note:** The profile foundation, registration/login pages, image validation, and ownership checks have been added to the Django application. Database migrations and automated tests still need to be run in the local environment before this work is considered runtime-verified.
+
 **Completion criteria**
 
-A member can create or complete a profile, edit it, revisit it after logging out and back in, and view other members' public profiles. Validation and ownership rules prevent users from editing another member's profile.
+A member can create or complete a profile, edit it, revisit it after logging out and back in, and view other members' public profiles. Validation and ownership rules prevent users from editing another member's profile. Player search and follow/connect remain future work.
 
 ## Phase 3 — Community
 
