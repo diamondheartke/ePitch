@@ -26,9 +26,14 @@
           <button type="button" data-action="profile">◉ <span>View profile</span></button>
           <button type="button" data-open-appearance>◐ <span>Appearance settings</span></button>
           {% if user_profile.is_guest %}
-          <button type="button" data-action="login">↗ <span>Sign in / Join</span></button>
+          <a href="{% url 'accounts:login' %}">↗ <span>Sign in / Join</span></a>
+          {% else %}
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit">↗ <span>Sign out</span></button>
+          </form>
           {% endif %}
-          <a href="/admin/">⚙ <span>Platform admin</span></a>
+          {% if request.user.is_staff %}<a href="/admin/">⚙ <span>Platform admin</span></a>{% endif %}
         </div>
       </div>
     </div>

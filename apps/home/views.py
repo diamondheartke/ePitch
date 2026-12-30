@@ -6,35 +6,47 @@ from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_GET
 
+from apps.accounts.models import PlayerProfile, PlayerStats
+
 
 def home_dashboard(request):
-    """Render the public dashboard with a safe guest profile by default."""
-    is_authenticated = request.user.is_authenticated
-    if is_authenticated:
+    """Render the dashboard using the signed-in player's saved profile."""
+    if request.user.is_authenticated:
+        try:
+            profile = request.user.player_profile
+        except PlayerProfile.DoesNotExist:
+            profile = None
+
+        try:
+            stats = profile.stats if profile else None
+        except PlayerStats.DoesNotExist:
+            stats = None
+
         user_profile = {
-            "username": request.user.username,
+            "username": profile.display_name if profile else request.user.username,
             "is_guest": False,
-            "efootball_id": getattr(request.user, "efootball_id", "EP-PLAYER"),
-            "avatar_url": "/static/assets/images/logos/epitch-badge-icon.svg",
-            "division": getattr(request.user, "division", "Division not set"),
-            "rating": getattr(request.user, "rating", None),
-            "win_rate": getattr(request.user, "win_rate", None),
-            "gp_currency": getattr(request.user, "gp_currency", None),
-            "ep_points": getattr(request.user, "ep_points", None),
-            "energy": getattr(request.user, "energy", 100),
-            "max_energy": getattr(request.user, "max_energy", 100),
+            "efootball_id": (profile.efootball_id if profile and profile.efootball_id else "ID pending"),
+            "avatar_url": (profile.avatar.url if profile and profile.avatar else
+                           "/static/assets/images/logos/epitch-badge-icon.svg"),
+            "division": profile.region if profile and profile.region else "Division not set",
+            "rating": stats.rating if stats else None,
+            "win_rate": f"{stats.win_rate}%" if stats and stats.matches_played else None,
+            "gp_currency": stats.gp_balance if stats else None,
+            "ep_points": stats.ep_points if stats else None,
+            "energy": stats.energy if stats else 100,
+            "max_energy": 100,
         }
     else:
         user_profile = {
-            "username": "Guest Tactical Manager",
+            "username": "Guest player",
             "is_guest": True,
-            "efootball_id": "EP-GUEST-001",
+            "efootball_id": "Sign in to create your player ID",
             "avatar_url": "/static/assets/images/logos/epitch-badge-icon.svg",
-            "division": "Trial Division",
-            "rating": 1200,
-            "win_rate": "50%",
-            "gp_currency": 50000,
-            "ep_points": 250,
+            "division": "Guest access",
+            "rating": None,
+            "win_rate": None,
+            "gp_currency": None,
+            "ep_points": None,
             "energy": 100,
             "max_energy": 100,
         }

@@ -1,0 +1,80 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <title>{% if active_form == "register" %}Join ePitch{% else %}Sign in to ePitch{% endif %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <div class="auth-brand"><a href="{% url 'home:index' %}" aria-label="ePitch home"><img src="{% static 'assets/images/logos/epitch-logo.svg' %}" alt="ePitch"></a><span>THE FOOTBALL NETWORK</span></div>
+    <div class="auth-track-window" data-auth-window>
+      <div class="auth-track" data-auth-track>
+        <section class="arena-panel" aria-label="Welcome to ePitch">
+          <div class="arena-image"></div><div class="arena-grain"></div>
+          <div class="arena-content">
+            <div class="arena-live"><i></i> YOUR NEXT MATCH STARTS HERE</div>
+            <p class="arena-kicker">PLAY WITH PURPOSE.</p>
+            <h1>THE GAME<br>IS <span>YOURS.</span></h1>
+            <p class="arena-copy">Every match writes a story. Every player has a place. Step into a community built for the beautiful game.</p>
+            <div class="arena-tags"><span>COMPETE</span><b>·</b><span>CONNECT</span><b>·</b><span>RISE</span></div>
+            <div class="arena-bottom"><div class="arena-mark">EP<span>.</span></div><p>More than a game.<br><strong>This is your arena.</strong></p></div>
+          </div>
+          <div class="arena-side-label">ePITCH / EST. FOR THE PLAYERS</div>
+        </section>
+        <section class="auth-panel" aria-label="Account access">
+          <div class="auth-panel-inner">
+            <div class="mobile-back-row"><span>WELCOME TO THE ARENA</span><a href="{% url 'home:index' %}">← Home</a></div>
+            <div class="form-heading"><span class="form-eyebrow">YOUR COMMUNITY. YOUR GAME.</span><h2>Enter the arena.</h2><p>Sign in to pick up where your game left off.</p></div>
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+              <button type="button" role="tab" aria-selected="{% if active_form == 'login' %}true{% else %}false{% endif %}" class="{% if active_form == 'login' %}active{% endif %}" data-auth-tab="login">Sign in</button>
+              <button type="button" role="tab" aria-selected="{% if active_form == 'register' %}true{% else %}false{% endif %}" class="{% if active_form == 'register' %}active{% endif %}" data-auth-tab="register">Create account</button>
+            </div>
+            <form class="auth-form {% if active_form == 'register' %}form-hidden{% endif %}" method="post" action="{% url 'accounts:login' %}" data-auth-form="login">
+              {% csrf_token %}<input type="hidden" name="next" value="{{ next|default:'' }}">
+              {% if login_form.non_field_errors %}<div class="form-alert" role="alert">{{ login_form.non_field_errors }}</div>{% endif %}
+              <label for="{{ login_form.username.id_for_label }}">Username or email</label>{{ login_form.username }}
+              {% for error in login_form.username.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              <div class="password-label"><label for="{{ login_form.password.id_for_label }}">Password</label><span>YOUR ACCOUNT, YOUR PROGRESS</span></div>
+              <div class="password-wrap">{{ login_form.password }}<button type="button" data-password-toggle aria-label="Show password">SHOW</button></div>
+              {% for error in login_form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              <button class="auth-submit" type="submit">SIGN IN <span>↗</span></button>
+              <p class="form-switch-copy">New to ePitch? <button type="button" data-auth-tab="register">Create your player account</button></p>
+            </form>
+            <form class="auth-form {% if active_form != 'register' %}form-hidden{% endif %}" method="post" action="{% url 'accounts:register' %}" data-auth-form="register">
+              {% csrf_token %}
+              {% if register_form.non_field_errors %}<div class="form-alert" role="alert">{{ register_form.non_field_errors }}</div>{% endif %}
+              <label for="{{ register_form.username.id_for_label }}">Gamer tag</label>{{ register_form.username }}
+              {% for error in register_form.username.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              <label for="{{ register_form.email.id_for_label }}">Email address</label>{{ register_form.email }}
+              {% for error in register_form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              <label for="{{ register_form.password1.id_for_label }}">Create password</label>
+              <div class="password-wrap">{{ register_form.password1 }}<button type="button" data-password-toggle aria-label="Show password">SHOW</button></div>
+              {% for error in register_form.password1.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              <label for="{{ register_form.password2.id_for_label }}">Confirm password</label>{{ register_form.password2 }}
+              {% for error in register_form.password2.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              <button class="auth-submit" type="submit">CREATE MY ACCOUNT <span>↗</span></button>
+              <p class="form-switch-copy">Already have an account? <button type="button" data-auth-tab="login">Sign in</button></p>
+            </form>
+            <div class="auth-security"><span>◈</span> Your account is protected with secure password hashing.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="mobile-view-controls" aria-label="Swipe between welcome and account form">
+      <button type="button" class="view-arrow" data-auth-view="arena" aria-label="Show welcome card">←</button>
+      <div class="view-indicators"><button type="button" data-auth-view="arena" aria-label="Welcome card" class="active"></button><button type="button" data-auth-view="form" aria-label="Account form"></button></div>
+      <span data-view-label>01 / 02 · THE ARENA</span>
+      <button type="button" class="view-arrow" data-auth-view="form" aria-label="Show account form">→</button>
+    </div>
+    <footer class="auth-footer"><span>© {% now "Y" %} ePitch</span><span>PLAY. COMPETE. CONNECT.</span><a href="{% url 'home:index' %}">BACK TO HOME ↗</a></footer>
+  </main>
+  <script src="{% static 'js/accounts/auth.js' %}" defer></script>
+</body>
+</html>
