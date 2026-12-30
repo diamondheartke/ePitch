@@ -11,26 +11,26 @@
       <kbd>⌘ K</kbd>
     </label>
     <div class="topbar-actions">
+      {% if user.is_authenticated %}
       <button class="icon-button notification-button" type="button" aria-label="Notifications" data-action="notifications">♧<i></i></button>
       <div class="profile-menu-wrap">
         <button class="profile-trigger" type="button" data-profile-toggle aria-expanded="false">
           <img src="{{ user_profile.avatar_url }}" alt="" class="top-avatar">
-          <span class="profile-trigger-copy">
-            <strong>{{ user_profile.username }}</strong>
-            <small>{% if user_profile.is_guest %}Guest account{% else %}{{ user_profile.division }}{% endif %}</small>
-          </span>
+          <span class="profile-trigger-copy"><strong>{{ user_profile.username }}</strong><small>Player account</small></span>
           <span class="chevron">⌄</span>
         </button>
         <div class="profile-dropdown" data-profile-menu hidden>
-          <div class="dropdown-user"><strong>{{ user_profile.username }}</strong><small>{{ user_profile.efootball_id }}</small></div>
-          <button type="button" data-action="profile">◉ <span>View profile</span></button>
-          <button type="button" data-open-appearance>◐ <span>Appearance settings</span></button>
-          {% if user_profile.is_guest %}
-          <button type="button" data-action="login">↗ <span>Sign in / Join</span></button>
-          {% endif %}
-          <a href="/admin/">⚙ <span>Platform admin</span></a>
+          <div class="dropdown-user"><strong>{{ user_profile.username }}</strong><small>{{ user_profile.player_code }}</small></div>
+          <a href="{{ user_profile.profile_url }}">◉ <span>View profile</span></a>
+          <a href="{% url 'profiles:edit' %}">✎ <span>Edit profile</span></a>
+          <a href="{% url 'admin:index' %}">⚙ <span>Platform admin</span></a>
+          <form method="post" action="{% url 'profiles:logout' %}">{% csrf_token %}<button type="submit">↪ <span>Sign out</span></button></form>
         </div>
       </div>
+      {% else %}
+      <a class="profile-primary-button" href="{% url 'profiles:login' %}">Sign in</a>
+      <a class="profile-secondary-button" href="{% url 'profiles:register' %}">Join ePitch</a>
+      {% endif %}
     </div>
   </div>
 </header>
