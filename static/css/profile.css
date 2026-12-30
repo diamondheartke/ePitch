@@ -1,0 +1,57 @@
+/* ePitch player profile and account screens */
+.profile-page,.profile-form-page{max-width:1050px;margin:0 auto;color:var(--dash-text,#f5f8fc)}
+.profile-cover{height:245px;position:relative;overflow:hidden;border-radius:20px 20px 0 0;background:linear-gradient(120deg,#102a42,#153c32 55%,#12223a)}
+.profile-cover-image{width:100%;height:100%;object-fit:cover}
+.profile-cover-placeholder{height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 20%,rgba(139,234,18,.2),transparent 40%),linear-gradient(125deg,#0b1a2b,#153b37 55%,#101b31)}
+.profile-cover-placeholder span{font:800 clamp(30px,8vw,72px)/1 "Barlow Condensed",sans-serif;letter-spacing:7px;color:rgba(255,255,255,.12)}
+.profile-cover-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,10,18,.4),transparent 60%)}
+.profile-main-card{position:relative;margin:0 18px;padding:0 25px 28px;background:var(--dash-surface,#0d1b2e);border:1px solid var(--dash-line,rgba(163,183,207,.16));border-top:0;border-radius:0 0 18px 18px;box-shadow:var(--dash-shadow)}
+.profile-avatar-frame{width:126px;height:126px;margin-top:-66px;position:relative;z-index:2;padding:5px;border-radius:50%;background:var(--dash-surface);border:3px solid var(--dash-primary);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.profile-avatar-frame img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--dash-surface-2)}
+.profile-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:16px 0 25px}
+.profile-heading h1,.profile-form-heading h1,.auth-card h1{font:800 clamp(26px,4vw,38px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-1.4px;margin:0 0 8px}
+.profile-kicker{color:var(--dash-primary);font:800 9px Inter,sans-serif;letter-spacing:1.5px;margin:0 0 8px}
+.profile-code{color:var(--dash-muted);font:600 10px Inter,sans-serif;margin:0}
+.profile-code span{padding:0 5px;color:var(--dash-primary)}
+.profile-primary-button,.profile-secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:42px;padding:0 17px;border:0;border-radius:10px;background:var(--dash-primary);color:#101a0a;text-decoration:none;font:800 11px Inter,sans-serif;cursor:pointer}
+.profile-primary-button span{font-size:16px}
+.profile-secondary-button{background:var(--dash-surface-2);border:1px solid var(--dash-line);color:var(--dash-text)}
+.profile-info-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.profile-info-panel{padding:20px;border:1px solid var(--dash-line);border-radius:14px;background:var(--dash-surface-2)}
+.profile-info-panel h2,.profile-form-section h2{font:700 14px "Space Grotesk",sans-serif;margin:0 0 15px}
+.profile-info-panel p{font-size:12px;line-height:1.8;margin:0}
+.profile-muted{color:var(--dash-muted)!important}
+.profile-details{margin:0;display:grid;gap:12px}
+.profile-details div{display:flex;justify-content:space-between;gap:15px;padding-bottom:10px;border-bottom:1px solid var(--dash-line)}
+.profile-details div:last-child{border:0;padding-bottom:0}
+.profile-details dt{color:var(--dash-muted);font-size:11px}
+.profile-details dd{margin:0;text-align:right;font-size:11px;font-weight:700}
+.profile-owner-note{font-size:10px;color:var(--dash-muted);margin:17px 0 0}
+.profile-form-page{max-width:760px}
+.profile-form-heading{margin:0 0 20px}
+.profile-form-heading>p:last-child,.auth-intro{color:var(--dash-muted);font-size:12px;line-height:1.7}
+.profile-id-banner{padding:17px 20px;margin-bottom:15px;border:1px solid color-mix(in srgb,var(--dash-primary) 35%,var(--dash-line));border-radius:13px;background:color-mix(in srgb,var(--dash-primary) 7%,var(--dash-surface))}
+.profile-id-banner span,.profile-id-banner small{display:block;color:var(--dash-muted);font:700 9px Inter,sans-serif;letter-spacing:1px}
+.profile-id-banner strong{display:block;font:800 21px "Space Grotesk",sans-serif;letter-spacing:1px;margin:7px 0}
+.profile-id-banner small{font-weight:500;letter-spacing:0}
+.profile-form-card,.auth-card{padding:24px;border:1px solid var(--dash-line);border-radius:17px;background:var(--dash-surface);box-shadow:var(--dash-shadow)}
+.profile-form-section{padding:0 0 20px;margin-bottom:20px;border-bottom:1px solid var(--dash-line)}
+.profile-form-section>p{font-size:10px;line-height:1.6}
+.profile-field{display:grid;gap:7px;margin:0 0 16px}
+.profile-field label{font:700 10px Inter,sans-serif;color:var(--dash-muted)}
+.profile-field input,.profile-field textarea,.profile-field select{width:100%;min-height:42px;padding:11px 12px;border:1px solid var(--dash-line);border-radius:9px;background:var(--dash-surface-2);color:var(--dash-text);font:500 12px Inter,sans-serif;outline:none}
+.profile-field textarea{min-height:100px;resize:vertical}
+.profile-field input[type=file]{padding:9px}
+.profile-field input:focus,.profile-field textarea:focus,.profile-field select:focus{border-color:var(--dash-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--dash-primary) 13%,transparent)}
+.profile-field small{font-size:10px;color:var(--dash-muted);line-height:1.5}
+.profile-field .field-error,.field-error{color:#ff7187}
+.profile-visibility-field{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--dash-muted)}
+.profile-visibility-field input{accent-color:var(--dash-primary);width:16px;height:16px}
+.profile-form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.profile-errors{padding:12px;margin-bottom:15px;border:1px solid rgba(255,90,120,.4);border-radius:9px;color:#ff8295;font-size:11px}
+.auth-page{max-width:520px;margin:30px auto}
+.auth-card h1{font-size:32px}
+.auth-submit{width:100%;margin-top:8px}
+.auth-switch{margin:20px 0 0;text-align:center;color:var(--dash-muted);font-size:11px}
+.auth-switch a{color:var(--dash-primary);font-weight:700;text-decoration:none}
+@media(max-width:680px){.profile-cover{height:175px;border-radius:15px 15px 0 0}.profile-main-card{margin:0 5px;padding:0 15px 20px}.profile-avatar-frame{width:100px;height:100px;margin-top:-52px}.profile-heading{align-items:flex-start;flex-direction:column;margin-top:13px}.profile-info-grid{grid-template-columns:1fr}.profile-form-card,.auth-card{padding:18px}.profile-form-actions{justify-content:stretch}.profile-form-actions>*{flex:1}.auth-page{margin:5px auto}}
