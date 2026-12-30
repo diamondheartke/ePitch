@@ -139,7 +139,7 @@ python manage.py migrate
 python manage.py test apps.profiles
 ```
 
-Profile media is stored under `MEDIA_ROOT` during local development. In production, configure a private, appropriately secured media-storage service and serve uploads through a trusted media domain.
+Profile media is stored under `MEDIA_ROOT`. Profile images are delivered through permission-aware Django routes, so private-profile images are not exposed by a public `/media/` directory. Do not configure your production web server or object storage to bypass those access checks; use private storage and authenticated delivery or short-lived signed URLs.
 
 ## Development status
 
