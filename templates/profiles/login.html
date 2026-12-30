@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign in — ePitch{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
+{% block content %}
+<div class="auth-page"><div class="auth-card"><p class="profile-kicker">WELCOME BACK</p><h1>Enter the arena.</h1><p class="auth-intro">Sign in to manage your player identity and join the ePitch community.</p>
+<form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="profile-errors">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}<div class="profile-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<button class="profile-primary-button auth-submit" type="submit">Sign in <span>→</span></button></form>
+<p class="auth-switch">New to ePitch? <a href="{% url 'profiles:register' %}">Create an account</a></p></div></div>
+{% endblock %}
