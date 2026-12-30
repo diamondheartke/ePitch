@@ -2,9 +2,10 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
-from django.http import Http404
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from PIL import Image
 
 from .forms import LoginForm, PlayerProfileForm, RegisterForm
 from .models import PlayerProfile
@@ -20,7 +21,7 @@ def header_profile(user):
     profile, _ = PlayerProfile.objects.get_or_create(user=user)
     return {
         "username": profile.public_name,
-        "avatar_url": profile.avatar.url if profile.avatar else "/static/assets/images/logos/epitch-badge-icon.svg",
+        "avatar_url": reverse("profiles:media", kwargs={"public_id": profile.public_id, "kind": "avatar"}) if profile.avatar else "/static/assets/images/logos/epitch-badge-icon.svg",
         "is_guest": False,
         "player_code": profile.player_code,
         "profile_url": reverse("profiles:detail", kwargs={"public_id": profile.public_id}),
@@ -51,6 +52,38 @@ def register(request):
     else:
         form = RegisterForm()
     return render(request, "profiles/register.html", {"form": form})
+
+
+def profile_media(request, public_id, kind):
+    """Serve profile images only when the profile is public or viewed by its owner."""
+    profile = get_object_or_404(PlayerProfile, public_id=public_id)
+    if not profile.is_public and (
+        not request.user.is_authenticated or request.user.pk != profile.user_id
+    ):
+        raise Http404
+
+    image_field = profile.avatar if kind == "avatar" else profile.cover_photo if kind == "cover" else None
+    if image_field is None or not image_field:
+        raise Http404
+
+    try:
+        with image_field.open("rb") as probe:
+            with Image.open(probe) as image:
+                image_format = image.format
+        stream = image_field.open("rb")
+    except (OSError, ValueError):
+        raise Http404
+
+    content_type = Image.MIME.get(image_format, "application/octet-stream")
+    cache_control = "public, max-age=3600" if profile.is_public else "private, no-store"
+    return FileResponse(
+        stream,
+        content_type=content_type,
+        headers={
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": cache_control,
+        },
+    )
 
 
 def profile_detail(request, public_id):
