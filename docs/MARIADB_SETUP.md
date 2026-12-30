@@ -1,56 +1,49 @@
-# Local MariaDB setup for ePitch (Windows)
+# Local MariaDB setup for ePitch (XAMPP on Windows)
 
-ePitch uses a local MariaDB Server. It does not connect to a hosted database service.
+ePitch uses the MariaDB server bundled with XAMPP. The verified local version is **MariaDB 10.4.32 (64-bit)** from XAMPP 3.3.0.
 
-## 1. Download
+## 1. Start MariaDB
 
-1. Open https://mariadb.com/downloads/.
-2. Select **MariaDB Community Server**, **10.11 LTS**, and **MS Windows (64-bit)**.
-3. Download the MSI installer.
-4. Important: this project is developed on Windows 8.0. MariaDB's current download page does not promise Windows 8.0 compatibility. If the MSI refuses to install or start, stop and share the exact error rather than installing random DLLs or disabling Windows security.
+1. Open the XAMPP Control Panel.
+2. Click **Start** beside **MySQL**. In XAMPP, this starts the bundled MariaDB server.
+3. Confirm the module is running (normally shown in green).
 
-## 2. Install the server
+Do not install a second MariaDB server alongside XAMPP for this setup. Both servers could compete for port 3306.
 
-1. Run the downloaded MSI.
-2. Accept the licence.
-3. Keep **Database instance** and **Client programs** selected.
-4. Choose an installation folder (the default is fine).
-5. Set a strong password for the MariaDB `root` account and keep it private.
-6. Enable **Install as service**. Keep the default service name (normally `MariaDB`).
-7. Keep TCP port **3306** unless another local service already uses it.
-8. Enable UTF-8 / utf8mb4 as the default character set if the installer offers the option.
-9. Finish the installation.
+## 2. Verify the server
 
-## 3. Start and verify the Windows service
-
-Open Command Prompt as Administrator:
+Open Command Prompt:
 
 ```bat
-net start MariaDB
-sc query MariaDB
+cd /d C:\xampp\mysql\bin
+mysql --version
+mysql -u root -e "SELECT VERSION();"
 ```
 
-The service may already be running after installation. If `net start MariaDB` says it is already started, that is fine. If Windows reports that the service name is unknown, open Services (services.msc), find the MariaDB service, and use its exact service name.
+The current machine reports `10.4.32-MariaDB`.
 
-Open a new Command Prompt and connect:
+If your XAMPP root account has a password, use `mysql -u root -p` and enter it when prompted. If it has no password, the command above should connect without `-p`.
+
+## 3. Create the ePitch database and application user
+
+Connect to MariaDB:
 
 ```bat
-mariadb -u root -p
+cd /d C:\xampp\mysql\bin
+mysql -u root
 ```
 
-If `mariadb` is not recognised, use the full path to `mariadb.exe` inside the MariaDB installation's `bin` folder, or add that folder to PATH. Some installations also provide the client command as `mysql.exe`.
+If root has a password, use `mysql -u root -p`.
 
-## 4. Create the ePitch database and application user
-
-After connecting as root, run the following SQL. Replace the example password with a strong password of your own:
+Run this SQL in the MariaDB prompt. Replace the sample password with a password you choose, and use the same value in the project's `.env` file:
 
 ```sql
-CREATE DATABASE epitch_db
+CREATE DATABASE IF NOT EXISTS epitch_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-CREATE USER 'epitch_user'@'127.0.0.1'
-  IDENTIFIED BY 'replace-with-a-strong-password';
+CREATE USER IF NOT EXISTS 'epitch_user'@'127.0.0.1'
+  IDENTIFIED BY 'replace-with-your-local-password';
 
 GRANT ALL PRIVILEGES ON epitch_db.*
   TO 'epitch_user'@'127.0.0.1';
@@ -59,18 +52,39 @@ FLUSH PRIVILEGES;
 EXIT;
 ```
 
-Do not use the root account in Django. Django gets its own restricted database user.
+If `epitch_user` already exists and you need to change its password, run:
 
-## 5. Configure the Django project
+```sql
+ALTER USER 'epitch_user'@'127.0.0.1'
+  IDENTIFIED BY 'replace-with-your-local-password';
+```
 
-1. In the ePitch project folder, copy `.env.example` to `.env`.
-2. Open `.env` and set `MYSQL_PASSWORD` to the exact password used when creating `epitch_user`.
-3. Keep the database name, username, host and port as shown unless you changed them above.
-4. Do not commit `.env` to GitHub. It contains a secret.
+## 4. Configure Django
 
-## 6. Install Python requirements and create tables
+From the ePitch project directory, create your local environment file:
 
-Activate the project's virtual environment, then run:
+```bat
+copy .env.example .env
+```
+
+Set these values in `.env`:
+
+```ini
+DJANGO_DEBUG=true
+DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
+
+MYSQL_DATABASE=epitch_db
+MYSQL_USER=epitch_user
+MYSQL_PASSWORD=replace-with-your-local-password
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+```
+
+The Django settings already use `django.db.backends.mysql` and call `pymysql.install_as_MySQLdb()`. No separate MySQL server or `mysqlclient` build is needed.
+
+## 5. Install dependencies and create the tables
+
+Activate the project's virtual environment, then run these commands from the folder containing `manage.py`:
 
 ```bat
 python -m pip install -r requirements.txt
@@ -80,20 +94,21 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/accounts/login/ to sign in or create an ePitch account.
+Open http://127.0.0.1:8000/accounts/login/.
 
-## 7. Start and stop MariaDB later
+## 6. Normal startup
 
-```bat
-net start MariaDB
-net stop MariaDB
-```
+1. Start **MySQL** in the XAMPP Control Panel.
+2. Open Command Prompt in the ePitch project directory.
+3. Activate the virtual environment.
+4. Run `python manage.py runserver`.
 
-If the service uses a different name on your PC, substitute the name shown in Services.
+Stop MariaDB from the XAMPP Control Panel when you finish.
 
 ## Troubleshooting
 
-- **Can't connect / error 2003:** verify that the MariaDB service is running and port 3306 is available.
-- **Access denied:** check the username, password, and that the SQL user host is `127.0.0.1`.
-- **Unknown service:** find the exact MariaDB service name in `services.msc`.
-- **MSI won't install on Windows 8.0:** send the exact installer error and Windows edition/build. Do not assume the newest MariaDB MSI supports Windows 8.0.
+- **Can't connect / error 2003:** make sure XAMPP's MySQL module is running and port 3306 is available.
+- **Access denied:** verify `MYSQL_USER`, `MYSQL_PASSWORD`, and the account host `127.0.0.1`.
+- **Unknown database:** repeat the database creation SQL.
+- **Port already in use:** check whether another MySQL/MariaDB service is already running; do not start two servers on port 3306.
+- **Migration errors:** run `python manage.py check` and share the complete traceback before changing database versions.
