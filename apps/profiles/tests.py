@@ -10,7 +10,7 @@ User = get_user_model()
 
 class PlayerProfileTests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username="first-player", password="A-Strong-Test-Pass-42")
+        self.user = User.objects.create_user(username="first-player", email="first@example.com", password="A-Strong-Test-Pass-42")
         self.profile, _ = PlayerProfile.objects.get_or_create(user=self.user)
 
     def test_public_id_is_unique_and_stable(self):
