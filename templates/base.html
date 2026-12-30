@@ -26,6 +26,7 @@
     <div class="app-frame">
       {% include 'home/components/sidebar.html' %}
       <main class="page-content">
+        {% if messages %}<div class="site-messages" aria-live="polite">{% for message in messages %}<div class="site-message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
         {% block content %}{% endblock %}
       </main>
     </div>
