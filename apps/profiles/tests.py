@@ -40,6 +40,16 @@ class PlayerProfileTests(TestCase):
         )
         self.assertEqual(response.status_code, 404)
 
+    def test_private_profile_media_is_not_available_to_other_users(self):
+        self.profile.is_public = False
+        self.profile.save()
+        other_user = User.objects.create_user(username="media-visitor", password="A-Strong-Test-Pass-42")
+        self.client.force_login(other_user)
+        response = self.client.get(
+            reverse("profiles:media", kwargs={"public_id": self.profile.public_id, "kind": "avatar"})
+        )
+        self.assertEqual(response.status_code, 404)
+
     def test_profile_edit_requires_authentication(self):
         response = self.client.get(reverse("profiles:edit"))
         self.assertEqual(response.status_code, 302)
