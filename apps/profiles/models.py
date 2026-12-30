@@ -67,4 +67,4 @@ class PlayerProfile(models.Model):
 
     @property
     def player_code(self):
-        return "EP-{}".format(self.public_id.hex[:12].upper())
+        return "EP-{}".format(str(self.public_id).upper())
