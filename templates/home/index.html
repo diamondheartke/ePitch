@@ -10,7 +10,7 @@
 
   <section class="hero-grid" aria-label="Player and featured tournament">
     <article class="player-card">
-      <div class="player-card-top"><span class="card-kicker">PLAYER PROFILE</span><span class="verified-mark" title="ePitch member">✓</span></div>
+      <div class="player-card-top"><span class="card-kicker">PLAYER PROFILE</span><span class="verified-mark" title="ePitch member"><img src="{% static 'assets/icons/check.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span></div>
       <div class="player-identity">
         <div class="player-avatar-wrap"><img src="{{ user_profile.avatar_url }}" alt="Player avatar" class="player-avatar"></div>
         <div><h2>{{ user_profile.username }}</h2><p>{{ user_profile.division }} <span>·</span> {% if user_profile.is_guest %}Guest player{% else %}ePitch player{% endif %}</p></div>
@@ -38,7 +38,7 @@
         <span class="featured-label"><i></i> FEATURED TOURNAMENT</span>
         <p class="tournament-overline">THE ROAD TO GLORY</p>
         <h2>ePitch Championship<br><span>Season 1</span></h2>
-        <div class="tournament-meta"><span>▣ Registration details coming soon</span><span>♜ Community event</span></div>
+        <div class="tournament-meta"><span><img src="{% static 'assets/icons/calendar-days.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> Registration details coming soon</span><span><img src="{% static 'assets/icons/users-round.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> Community event</span></div>
         <button class="primary-button" type="button" data-action="tournaments">Explore tournament <span>→</span></button>
       </div>
       <div class="tournament-stamp" aria-hidden="true"><span>EP</span><small>CHAMPIONSHIP</small></div>
@@ -61,23 +61,23 @@
     <article class="dashboard-card activity-card">
       <div class="section-title-row"><div><p class="eyebrow">AROUND YOUR NETWORK</p><h2>Activity feed</h2></div><button class="text-link" type="button" data-action="activity">See all <span>→</span></button></div>
       <div class="activity-list">
-        <div class="activity-item"><span class="activity-icon trophy-icon">♜</span><div><strong>Welcome to ePitch</strong><p>Your competitive journey starts here.</p><small>Just now</small></div></div>
-        <div class="activity-item"><span class="activity-icon squad-icon">♟</span><div><strong>Find your squad</strong><p>Connect with players and build your lineup.</p><small>Community</small></div></div>
-        <div class="activity-item"><span class="activity-icon highlight-icon">▶</span><div><strong>Share your best moments</strong><p>Show the community your match highlights.</p><small>Highlights</small></div></div>
+        <div class="activity-item"><span class="activity-icon trophy-icon"><img src="{% static 'assets/icons/trophy.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span><div><strong>Welcome to ePitch</strong><p>Your competitive journey starts here.</p><small>Just now</small></div></div>
+        <div class="activity-item"><span class="activity-icon squad-icon"><img src="{% static 'assets/icons/users.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span><div><strong>Find your squad</strong><p>Connect with players and build your lineup.</p><small>Community</small></div></div>
+        <div class="activity-item"><span class="activity-icon highlight-icon"><img src="{% static 'assets/icons/play.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span><div><strong>Share your best moments</strong><p>Show the community your match highlights.</p><small>Highlights</small></div></div>
       </div>
       <p class="data-note">Your personal activity feed will appear here as account events become available.</p>
     </article>
   </section>
 
   <section class="community-strip">
-    <div class="community-emblem">◎</div><div><p class="eyebrow">MORE THAN A MATCH</p><h2>Find your people. Build your legacy.</h2><p>Discover players, share tactics and compete with the eFootball community.</p></div><button type="button" class="outline-button" data-action="community">Explore ePitch <span>→</span></button>
+    <div class="community-emblem"><img src="{% static 'assets/icons/users-round.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></div><div><p class="eyebrow">MORE THAN A MATCH</p><h2>Find your people. Build your legacy.</h2><p>Discover players, share tactics and compete with the eFootball community.</p></div><button type="button" class="outline-button" data-action="community">Explore ePitch <span>→</span></button>
   </section>
 </div>
 
 <dialog class="appearance-dialog" data-appearance-dialog>
   <div class="appearance-header"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Appearance settings</h2><p>Choose the atmosphere of your arena.</p></div><button type="button" class="icon-button dialog-close" data-close-appearance aria-label="Close">×</button></div>
   <div class="theme-options">
-    <button class="theme-option selected" type="button" data-theme-choice="elite-arena"><span class="theme-preview preview-elite"><i></i><b></b><em></em></span><strong>Elite Arena</strong><small>Dark esports · Electric green</small><span class="theme-selected">✓ Selected</span></button>
+    <button class="theme-option selected" type="button" data-theme-choice="elite-arena"><span class="theme-preview preview-elite"><i></i><b></b><em></em></span><strong>Elite Arena</strong><small>Dark esports · Electric green</small><span class="theme-selected"><img src="{% static 'assets/icons/check.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> Selected</span></button>
     <button class="theme-option" type="button" data-theme-choice="tactical-club"><span class="theme-preview preview-tactical"><i></i><b></b><em></em></span><strong>Tactical Club</strong><small>Clean football · Forest green</small><span class="theme-selected">Select theme</span></button>
     <button class="theme-option" type="button" data-theme-choice="nextgen-broadcast"><span class="theme-preview preview-nextgen"><i></i><b></b><em></em></span><strong>NextGen Broadcast</strong><small>Futuristic · Purple and cyan</small><span class="theme-selected">Select theme</span></button>
     <button class="theme-option" type="button" data-theme-choice="pro-edge"><span class="theme-preview preview-pro"><i></i><b></b><em></em></span><strong>Pro Edge</strong><small>Premium · Charcoal and orange</small><span class="theme-selected">Select theme</span></button>
