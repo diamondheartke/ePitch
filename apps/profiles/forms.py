@@ -26,6 +26,16 @@ class LoginForm(AuthenticationForm):
 
 
 class PlayerProfileForm(forms.ModelForm):
+    username = forms.CharField(
+        label="Username",
+        max_length=150,
+        widget=forms.TextInput(attrs={
+            "autocomplete": "username",
+            "placeholder": "Your gamer tag",
+            "maxlength": 150,
+        }),
+    )
+
     class Meta:
         model = PlayerProfile
         fields = (
@@ -38,8 +48,31 @@ class PlayerProfileForm(forms.ModelForm):
             "country": forms.TextInput(attrs={"maxlength": 56, "placeholder": "Country"}),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and self.instance.user_id:
+            self.fields["username"].initial = self.instance.user.get_username()
+
+    def clean_username(self):
+        value = self.cleaned_data.get("username", "").strip()
+        if User.objects.filter(username__iexact=value).exclude(pk=self.instance.user_id).exists():
+            raise forms.ValidationError("That username is already taken.")
+        return value
+
     def clean_display_name(self):
         value = self.cleaned_data.get("display_name", "").strip()
         if value and len(value) < 2:
             raise forms.ValidationError("Display names must contain at least 2 characters.")
         return value
+
+    def save(self, commit=True):
+        profile = super().save(commit=commit)
+        if commit:
+            user = profile.user
+            username = self.cleaned_data["username"]
+            if user.get_username() != username:
+                user.username = username
+                user.save(update_fields=["username"])
+        else:
+            self._pending_username = self.cleaned_data["username"]
+        return profile
