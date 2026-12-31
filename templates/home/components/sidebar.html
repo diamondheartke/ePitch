@@ -6,24 +6,24 @@
   </div>
   <div class="sidebar-label">MENU</div>
   <nav class="side-nav" aria-label="Main navigation">
-    <a class="side-link active" href="{% url 'home:index' %}"><span>⌂</span>Home</a>
-    {% if user.is_authenticated %}<a class="side-link" href="{{ user_profile.profile_url }}"><span>◉</span>My profile</a>{% endif %}
-    <button class="side-link" type="button" data-action="discover"><span>⌕</span>Discover</button>
-    <button class="side-link" type="button" data-action="tournaments"><span>♜</span>Tournaments</button>
-    <button class="side-link" type="button" data-action="squads"><span>♟</span>Squads</button>
-    <button class="side-link" type="button" data-action="highlights"><span>▣</span>Highlights</button>
+    <a class="side-link active" href="{% url 'home:index' %}"><span><img src="{% static 'assets/icons/house.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Home</a>
+    {% if user.is_authenticated %}<a class="side-link" href="{{ user_profile.profile_url }}"><span><img src="{% static 'assets/icons/circle-user-round.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>My profile</a>{% endif %}
+    <button class="side-link" type="button" data-action="discover"><span><img src="{% static 'assets/icons/search.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Discover</button>
+    <button class="side-link" type="button" data-action="tournaments"><span><img src="{% static 'assets/icons/trophy.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Tournaments</button>
+    <button class="side-link" type="button" data-action="squads"><span><img src="{% static 'assets/icons/users.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Squads</button>
+    <button class="side-link" type="button" data-action="highlights"><span><img src="{% static 'assets/icons/play.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Highlights</button>
   </nav>
-  <button class="sidebar-more" type="button" data-more-toggle aria-expanded="false"><span>MORE</span><span class="more-chevron">⌄</span></button>
+  <button class="sidebar-more" type="button" data-more-toggle aria-expanded="false"><span>MORE</span><span class="more-chevron"><img src="{% static 'assets/icons/chevron-down.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span></button>
   <nav class="side-nav secondary-nav" data-more-menu hidden aria-label="More navigation">
-    <button class="side-link" type="button" data-action="leaderboards"><span>♛</span>Leaderboards</button>
-    <button class="side-link" type="button" data-action="friends"><span>♧</span>Friends</button>
-    <button class="side-link" type="button" data-action="messages"><span>▤</span>Messages</button>
-    <button class="side-link" type="button" data-action="community"><span>◎</span>Community</button>
-    <button class="side-link" type="button" data-open-appearance><span>⚙</span>Settings</button>
+    <button class="side-link" type="button" data-action="leaderboards"><span><img src="{% static 'assets/icons/crown.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Leaderboards</button>
+    <button class="side-link" type="button" data-action="friends"><span><img src="{% static 'assets/icons/users-round.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Friends</button>
+    <button class="side-link" type="button" data-action="messages"><span><img src="{% static 'assets/icons/users.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Messages</button>
+    <button class="side-link" type="button" data-action="community"><span><img src="{% static 'assets/icons/users-round.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Community</button>
+    <button class="side-link" type="button" data-open-appearance><span><img src="{% static 'assets/icons/settings.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>Settings</button>
   </nav>
   <div class="sidebar-spacer"></div>
   <section class="sidebar-promo">
-    <div class="promo-orb">♛</div>
+    <div class="promo-orb"><img src="{% static 'assets/icons/crown.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></div>
     <strong>Play. Compete.<br>Grow together.</strong>
     <p>Your next great match starts with the community.</p>
     <button type="button" data-action="community">Explore community <span>→</span></button>
