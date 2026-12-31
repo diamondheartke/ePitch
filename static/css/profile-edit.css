@@ -46,3 +46,6 @@
  .profile-id-banner strong{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.profile-edit-form *{transition:none!important}}
+
+/* Keep external Lucide SVGs visible on the dark interface. */
+img[src*='/assets/icons/']{filter:brightness(0) invert(1)}
