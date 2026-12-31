@@ -30,3 +30,36 @@ body{background:var(--dash-bg)!important;color:var(--dash-text)!important;paddin
 .secondary-nav:not([hidden])::-webkit-scrollbar-track{background:var(--dash-surface-2);border-radius:99px}
 .secondary-nav:not([hidden])::-webkit-scrollbar-thumb{background:var(--dash-primary);border-radius:99px}
 .sidebar-more[aria-expanded="true"]{flex:none}
+
+
+/* Keep the permanent player code inside its card while allowing horizontal inspection. */
+.player-stats{min-width:0}
+.player-stats .player-id-stat{min-width:0;overflow:hidden}
+.player-id-slider{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  white-space:nowrap;
+  scrollbar-width:thin;
+  scrollbar-color:var(--dash-primary) var(--dash-surface-2);
+  overscroll-behavior-x:contain;
+  cursor:grab;
+  padding:1px 0 5px;
+}
+.player-id-slider:active{cursor:grabbing}
+.player-id-slider:focus-visible{outline:1px solid var(--dash-primary);outline-offset:3px;border-radius:3px}
+.player-id-slider::-webkit-scrollbar{height:4px}
+.player-id-slider::-webkit-scrollbar-track{background:var(--dash-surface-2);border-radius:99px}
+.player-id-slider::-webkit-scrollbar-thumb{background:var(--dash-primary);border-radius:99px}
+.player-id-slider strong{
+  display:inline-block;
+  min-width:max-content;
+  font:700 13px "Space Grotesk",sans-serif;
+  letter-spacing:.15px;
+}
+@media(max-width:620px){
+  .player-id-slider strong{font-size:12px}
+}
