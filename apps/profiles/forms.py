@@ -29,13 +29,12 @@ class PlayerProfileForm(forms.ModelForm):
     class Meta:
         model = PlayerProfile
         fields = (
-            "display_name", "bio", "efootball_id", "platform", "country",
+            "display_name", "bio", "platform", "country",
             "avatar", "cover_photo", "is_public",
         )
         widgets = {
             "display_name": forms.TextInput(attrs={"maxlength": 40, "placeholder": "How players see you"}),
             "bio": forms.Textarea(attrs={"rows": 4, "maxlength": 240, "placeholder": "Tell the community about your game..."}),
-            "efootball_id": forms.TextInput(attrs={"maxlength": 64, "placeholder": "Your in-game eFootball ID"}),
             "country": forms.TextInput(attrs={"maxlength": 56, "placeholder": "Country"}),
         }
 
