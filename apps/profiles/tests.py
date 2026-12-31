@@ -55,12 +55,34 @@ class PlayerProfileTests(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response.url)
 
-    def test_owner_can_update_profile(self):
+    def test_owner_can_update_profile_and_username_without_changing_player_id(self):
+        self.client.force_login(self.user)
+        original_id = self.profile.public_id
+        response = self.client.post(
+            reverse("profiles:edit"),
+            {
+                "username": "new-gamer-tag",
+                "display_name": "Diamond",
+                "bio": "eFootball player",
+                "is_public": "on",
+                "public_id": "00000000-0000-0000-0000-000000000000",
+                "efootball_id": "USER-SUBMITTED-ID",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        self.user.refresh_from_db()
+        self.profile.refresh_from_db()
+        self.assertEqual(self.user.username, "new-gamer-tag")
+        self.assertEqual(self.profile.display_name, "Diamond")
+        self.assertEqual(self.profile.public_id, original_id)
+        self.assertNotEqual(self.profile.player_code, "EP-00000000-0000-0000-0000-000000000000")
+
+    def test_duplicate_username_is_rejected(self):
+        User.objects.create_user(username="taken-name", password="A-Strong-Test-Pass-42")
         self.client.force_login(self.user)
         response = self.client.post(
             reverse("profiles:edit"),
-            {"display_name": "Diamond", "bio": "eFootball player", "is_public": "on"},
+            {"username": "taken-name", "display_name": "Diamond"},
         )
-        self.assertEqual(response.status_code, 302)
-        self.profile.refresh_from_db()
-        self.assertEqual(self.profile.display_name, "Diamond")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "That username is already taken.")
