@@ -1,29 +1,29 @@
 {% load static %}
 <header class="topbar">
   <div class="topbar-inner">
-    <button class="mobile-menu-toggle icon-button" type="button" aria-label="Open navigation" aria-expanded="false" data-open-drawer>☰</button>
+    <button class="mobile-menu-toggle icon-button" type="button" aria-label="Open navigation" aria-expanded="false" data-open-drawer><img src="{% static 'assets/icons/menu.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></button>
     <a class="brand" href="{% url 'home:index' %}" aria-label="ePitch home">
       <img src="{% static 'assets/images/logos/epitch-logo-no-background.png' %}" alt="ePitch">
     </a>
     <label class="global-search">
-      <span aria-hidden="true">⌕</span>
+      <span aria-hidden="true"><img src="{% static 'assets/icons/search.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>
       <input type="search" placeholder="Search players, tournaments..." aria-label="Search players and tournaments">
     </label>
     <div class="topbar-actions">
       {% if user.is_authenticated %}
-      <button class="icon-button notification-button" type="button" aria-label="Notifications" data-action="notifications">♧<i></i></button>
+      <button class="icon-button notification-button" type="button" aria-label="Notifications" data-action="notifications"><img src="{% static 'assets/icons/bell.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"><i></i></button>
       <div class="profile-menu-wrap">
         <button class="profile-trigger" type="button" data-profile-toggle aria-expanded="false">
           <img src="{{ user_profile.avatar_url }}" alt="" class="top-avatar">
           <span class="profile-trigger-copy"><strong>{{ user_profile.username }}</strong><small>Player account</small></span>
-          <span class="chevron">⌄</span>
+          <span class="chevron"><img src="{% static 'assets/icons/chevron-down.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span>
         </button>
         <div class="profile-dropdown" data-profile-menu hidden>
           <div class="dropdown-user"><strong>{{ user_profile.username }}</strong><small>{{ user_profile.player_code }}</small></div>
-          <a href="{{ user_profile.profile_url }}">◉ <span>View profile</span></a>
-          <a href="{% url 'profiles:edit' %}">✎ <span>Edit profile</span></a>
-          <button type="button" data-open-appearance>◐ <span>Appearance settings</span></button>
-          <form method="post" action="{% url 'profiles:logout' %}">{% csrf_token %}<button type="submit">↪ <span>Sign out</span></button></form>
+          <a href="{{ user_profile.profile_url }}"><img src="{% static 'assets/icons/circle-user-round.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> <span>View profile</span></a>
+          <a href="{% url 'profiles:edit' %}"><img src="{% static 'assets/icons/pencil.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> <span>Edit profile</span></a>
+          <button type="button" data-open-appearance><img src="{% static 'assets/icons/palette.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> <span>Appearance settings</span></button>
+          <form method="post" action="{% url 'profiles:logout' %}">{% csrf_token %}<button type="submit"><img src="{% static 'assets/icons/arrow-right.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> <span>Sign out</span></button></form>
         </div>
       </div>
       {% else %}
