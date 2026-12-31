@@ -1,30 +1,105 @@
-{% extends 'base.html' %}
 {% load static %}
-{% block title %}Edit player profile — ePitch{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
-{% block content %}
-<div class="profile-form-page">
-  <div class="profile-form-heading"><p class="profile-kicker">PLAYER IDENTITY</p><h1>Build your player profile</h1><p>Give the community a name, face and story to recognise.</p></div>
-  <div class="profile-id-banner"><span>YOUR UNIQUE PLAYER ID</span><strong>{{ profile.player_code }}</strong><small>Permanent ID · Your display name can be changed without changing this ID.</small></div>
-  <form method="post" enctype="multipart/form-data" class="profile-form-card">
-    {% csrf_token %}
-    {% if form.non_field_errors %}<div class="profile-errors">{{ form.non_field_errors }}</div>{% endif %}
-    <div class="profile-form-section"><h2>Player information</h2>
-      {% for field in form %}
-        {% if field.name != "avatar" and field.name != "cover_photo" and field.name != "is_public" %}
-        <div class="profile-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
-        {% endif %}
-      {% endfor %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070b">
+  <title>Forge Your Identity — ePitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+  <link rel="stylesheet" href="{% static 'css/profile-edit.css' %}">
+</head>
+<body class="auth-body">
+  <main class="auth-shell profile-edit-shell">
+    <div class="auth-brand">
+      <a href="{% url 'home:index' %}" aria-label="ePitch home"><img src="{% static 'assets/images/logos/epitch-logo-no-background.png' %}" alt="ePitch"></a>
+      <span>THE REALM IS RESERVED FOR THE FEARLESS</span>
     </div>
-    <div class="profile-form-section"><h2>Profile artwork</h2><p class="profile-muted">Use JPG, PNG or WebP images up to 5 MB each. Maximum dimensions: 4096 × 4096.</p>
-      {% for field in form %}
-        {% if field.name == "avatar" or field.name == "cover_photo" %}
-        <div class="profile-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.value %}<small>Current image is saved. Choose a new file to replace it.</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
-        {% endif %}
-      {% endfor %}
+
+    <div class="auth-track-window profile-edit-window">
+      <div class="auth-track profile-edit-track">
+        <section class="arena-panel" aria-label="Shape your ePitch identity">
+          <div class="arena-image"></div><div class="arena-grain"></div>
+          <div class="arena-content">
+            <div class="arena-live"><i></i> PLAYER IDENTITY <b>•</b> YOUR LEGACY, YOUR RULES</div>
+            <p class="arena-kicker">YOUR NAME CAN EVOLVE. YOUR IDENTITY ENDURES.</p>
+            <h1>FORGE<br>YOUR <span>LEGACY.</span></h1>
+            <p class="arena-copy">Your profile is your presence in the arena. Shape how the community sees you, tell your story, and make every detail count.</p>
+            <div class="arena-tags"><span>DEFINE</span><b>✦</b><span>REPRESENT</span><b>✦</b><span>RISE</span></div>
+            <div class="arena-bottom">
+              <div class="arena-mark">eP<span>.</span></div>
+              <p>ONE IDENTITY.<br><strong>A legacy that stays yours.</strong></p>
+            </div>
+          </div>
+          <div class="arena-side-label">ePITCH / THE HOME OF THE UNFORGETTABLE</div>
+          <div class="arena-seal" aria-hidden="true">✦</div>
+        </section>
+
+        <section class="auth-panel profile-edit-panel" aria-label="Edit player profile">
+          <div class="auth-panel-inner profile-edit-inner">
+            <div class="mobile-back-row"><span>THE INNER CIRCLE</span><a href="{% url 'home:index' %}">← Return to arena</a></div>
+            <div class="form-heading">
+              <span class="form-eyebrow">✦ &nbsp; PLAYER CONFIGURATION</span>
+              <h2>Shape your identity.</h2>
+              <p>Update your gamer tag and profile. Your permanent player ID stays unchanged.</p>
+            </div>
+
+            <div class="profile-id-banner" aria-label="Permanent ePitch player ID">
+              <div><span>PERMANENT PLAYER ID</span><strong>{{ profile.player_code }}</strong></div>
+              <span class="profile-lock">✦ LOCKED</span>
+              <small>This ID is generated and stored by ePitch. It cannot be edited or replaced.</small>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" class="auth-form profile-edit-form">
+              {% csrf_token %}
+              {% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+              <div class="profile-edit-section-heading"><span>01</span><h3>ACCOUNT IDENTITY</h3></div>
+              <label for="{{ form.username.id_for_label }}">USERNAME / GAMER TAG</label>
+              {{ form.username }}
+              {% for error in form.username.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              <p class="profile-field-note">Your username can change. Your permanent player ID cannot.</p>
+
+              <div class="profile-edit-section-heading"><span>02</span><h3>PLAYER PROFILE</h3></div>
+              {% for field in form %}
+                {% if field.name != "username" and field.name != "avatar" and field.name != "cover_photo" and field.name != "is_public" %}
+                  <label for="{{ field.id_for_label }}">{{ field.label|upper }}</label>
+                  {{ field }}
+                  {% if field.help_text %}<small class="profile-field-note">{{ field.help_text }}</small>{% endif %}
+                  {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                {% endif %}
+              {% endfor %}
+
+              <div class="profile-edit-section-heading"><span>03</span><h3>PROFILE ARTWORK</h3></div>
+              {% for field in form %}
+                {% if field.name == "avatar" or field.name == "cover_photo" %}
+                  <label for="{{ field.id_for_label }}">{{ field.label|upper }}</label>
+                  {{ field }}
+                  {% if field.value %}<small class="profile-field-note">An image is already saved. Choose a new file only if you want to replace it.</small>{% endif %}
+                  {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                {% endif %}
+              {% endfor %}
+
+              <div class="profile-visibility-field">
+                {{ form.is_public }}
+                <label for="{{ form.is_public.id_for_label }}">MAKE MY PROFILE VISIBLE TO OTHER ePITCH PLAYERS</label>
+                {% for error in form.is_public.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              </div>
+
+              <div class="profile-edit-actions">
+                <a href="{% url 'home:index' %}" class="profile-cancel">CANCEL</a>
+                <button class="auth-submit" type="submit">SAVE PROFILE <span>↗</span></button>
+              </div>
+            </form>
+            <div class="auth-security"><span>✧</span> YOUR PLAYER ID IS PERMANENT · YOUR PROFILE IS YOURS</div>
+          </div>
+        </section>
+      </div>
     </div>
-    <div class="profile-visibility-field">{{ form.is_public }}<label for="{{ form.is_public.id_for_label }}">Make my profile visible to other ePitch players</label>{% for error in form.is_public.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
-    <div class="profile-form-actions"><a href="{% url 'home:index' %}" class="profile-secondary-button">Cancel</a><button class="profile-primary-button" type="submit">Save profile <span>→</span></button></div>
-  </form>
-</div>
-{% endblock %}
+    <footer class="auth-footer"><span>© {% now "Y" %} ePitch</span><span>BUILT FOR THE BOLD. REMEMBERED BY THE GAME.</span><a href="{% url 'home:index' %}">RETURN TO THE ARENA ↗</a></footer>
+  </main>
+</body>
+</html>
