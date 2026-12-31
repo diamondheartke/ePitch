@@ -45,7 +45,7 @@
       const active = button.dataset.themeChoice === theme;
       button.classList.toggle("selected", active);
       const label = button.querySelector(".theme-selected");
-      if (label) label.textContent = active ? "✓ Selected" : "Select theme";
+      if (label) label.innerHTML = active ? '<img src="/static/assets/icons/check.svg" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> Selected' : "Select theme";
     });
     toast(theme.replaceAll("-", " ") + " theme applied.");
   };
