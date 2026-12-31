@@ -22,3 +22,6 @@ media/
 
 # workspace
 *.geany
+
+# Personal stuff
+self-thoughts.txt
