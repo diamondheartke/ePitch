@@ -8,7 +8,6 @@
     <label class="global-search">
       <span aria-hidden="true">⌕</span>
       <input type="search" placeholder="Search players, tournaments..." aria-label="Search players and tournaments">
-      <kbd>⌘ K</kbd>
     </label>
     <div class="topbar-actions">
       {% if user.is_authenticated %}
@@ -23,7 +22,7 @@
           <div class="dropdown-user"><strong>{{ user_profile.username }}</strong><small>{{ user_profile.player_code }}</small></div>
           <a href="{{ user_profile.profile_url }}">◉ <span>View profile</span></a>
           <a href="{% url 'profiles:edit' %}">✎ <span>Edit profile</span></a>
-          <a href="{% url 'admin:index' %}">⚙ <span>Platform admin</span></a>
+          <button type="button" data-open-appearance>◐ <span>Appearance settings</span></button>
           <form method="post" action="{% url 'profiles:logout' %}">{% csrf_token %}<button type="submit">↪ <span>Sign out</span></button></form>
         </div>
       </div>
