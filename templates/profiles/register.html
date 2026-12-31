@@ -1,11 +1,74 @@
-{% extends 'base.html' %}
 {% load static %}
-{% block title %}Join ePitch — Create account{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
-{% block content %}
-<div class="auth-page"><div class="auth-card"><p class="profile-kicker">JOIN THE COMMUNITY</p><h1>Your game. Your identity.</h1><p class="auth-intro">Create an account, then personalise your player profile.</p>
-<form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="profile-errors">{{ form.non_field_errors }}</div>{% endif %}
-{% for field in form %}<div class="profile-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text|safe }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
-<button class="profile-primary-button auth-submit" type="submit">Create account <span>→</span></button></form>
-<p class="auth-switch">Already registered? <a href="{% url 'profiles:login' %}">Sign in</a></p></div></div>
-{% endblock %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070b">
+  <title>Claim Your Place — ePitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <div class="auth-brand">
+      <a href="{% url 'home:index' %}" aria-label="ePitch home"><img src="{% static 'assets/images/logos/epitch-logo-no-background.png' %}" alt="ePitch"></a>
+      <span>THE REALM IS RESERVED FOR THE FEARLESS</span>
+    </div>
+    <div class="auth-track-window" data-auth-window>
+      <div class="auth-track" data-auth-track>
+        <section class="arena-panel" aria-label="Welcome to ePitch">
+          <div class="arena-image"></div><div class="arena-grain"></div>
+          <div class="arena-content">
+            <div class="arena-live"><i></i> THE GATES ARE OPEN <b>•</b> YOUR STORY BEGINS NOW</div>
+            <p class="arena-kicker">NOT EVERYONE IS BUILT FOR GREATNESS.</p>
+            <h1>LEGENDS<br>ARE <span>FORGED.</span></h1>
+            <p class="arena-copy">Beyond the noise. Beyond the ordinary. A realm where players become icons, rivals become history, and every match is a chance to leave your mark.</p>
+            <div class="arena-tags"><span>RISE</span><b>✦</b><span>CONQUER</span><b>✦</b><span>MAKE HISTORY</span></div>
+            <div class="arena-bottom"><div class="arena-mark">eP<span>.</span></div><p>THE ARENA AWAITS.<br><strong>Will your name echo?</strong></p></div>
+          </div>
+          <div class="arena-side-label">ePITCH / THE HOME OF THE UNFORGETTABLE</div>
+          <div class="arena-seal" aria-hidden="true">✦</div>
+        </section>
+        <section class="auth-panel" aria-label="Create your ePitch account">
+          <div class="auth-panel-inner">
+            <div class="mobile-back-row"><span>THE INNER CIRCLE</span><a href="{% url 'home:index' %}">← Leave the gates</a></div>
+            <div class="form-heading">
+              <span class="form-eyebrow">✦ &nbsp; ACCESS THE INNER CIRCLE</span>
+              <h2>Claim your place.</h2>
+              <p>Create your identity. Your legend starts with one move.</p>
+            </div>
+            <div class="auth-tabs" aria-label="Account access">
+              <span class="active">NEW CHALLENGER</span>
+              <a href="{% url 'profiles:login' %}">RETURNING PLAYER</a>
+            </div>
+            <form class="auth-form" method="post">
+              {% csrf_token %}
+              {% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+              {% for field in form %}
+                <label for="{{ field.id_for_label }}">{% if field.name == "username" %}CHOSEN GAMER TAG{% elif field.name == "email" %}YOUR EMAIL{% elif "password" in field.name %}{% if forloop.first %}CREATE ACCESS KEY{% else %}CONFIRM ACCESS KEY{% endif %}{% else %}{{ field.label|upper }}{% endif %}</label>
+                <div class="profile-auth-field">{{ field }}</div>
+                {% if field.help_text %}<small class="auth-help">{{ field.help_text|safe }}</small>{% endif %}
+                {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              {% endfor %}
+              <button class="auth-submit" type="submit">CLAIM YOUR PLACE <span>↗</span></button>
+              <p class="form-switch-copy">Already have a player identity? <a href="{% url 'profiles:login' %}">Return to the realm</a></p>
+            </form>
+            <div class="auth-security"><span>✧</span> YOUR IDENTITY IS PROTECTED · YOUR LEGACY IS YOURS</div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="mobile-view-controls" aria-label="Swipe between welcome and registration form">
+      <button type="button" class="view-arrow" data-auth-view="arena" aria-label="Show welcome card">←</button>
+      <div class="view-indicators"><button type="button" data-auth-view="arena" aria-label="Welcome card" class="active"></button><button type="button" data-auth-view="form" aria-label="Registration form"></button></div>
+      <span data-view-label>01 / 02 · THE GATES</span>
+      <button type="button" class="view-arrow" data-auth-view="form" aria-label="Show registration form">→</button>
+    </div>
+    <footer class="auth-footer"><span>© {% now "Y" %} ePitch</span><span>BUILT FOR THE BOLD. REMEMBERED BY THE GAME.</span><a href="{% url 'home:index' %}">RETURN TO THE OUTER WORLD ↗</a></footer>
+  </main>
+  <script src="{% static 'js/accounts/auth.js' %}" defer></script>
+</body>
+</html>
