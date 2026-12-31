@@ -28,28 +28,28 @@
             <p class="arena-kicker">YOUR NAME CAN EVOLVE. YOUR IDENTITY ENDURES.</p>
             <h1>FORGE<br>YOUR <span>LEGACY.</span></h1>
             <p class="arena-copy">Your profile is your presence in the arena. Shape how the community sees you, tell your story, and make every detail count.</p>
-            <div class="arena-tags"><span>DEFINE</span><b>✦</b><span>REPRESENT</span><b>✦</b><span>RISE</span></div>
+            <div class="arena-tags"><span>DEFINE</span><b><img src="{% static 'assets/icons/sparkles.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></b><span>REPRESENT</span><b><img src="{% static 'assets/icons/sparkles.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></b><span>RISE</span></div>
             <div class="arena-bottom">
               <div class="arena-mark">eP<span>.</span></div>
               <p>ONE IDENTITY.<br><strong>A legacy that stays yours.</strong></p>
             </div>
           </div>
           <div class="arena-side-label">ePITCH / THE HOME OF THE UNFORGETTABLE</div>
-          <div class="arena-seal" aria-hidden="true">✦</div>
+          <div class="arena-seal" aria-hidden="true"><img src="{% static 'assets/icons/sparkles.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></div>
         </section>
 
         <section class="auth-panel profile-edit-panel" aria-label="Edit player profile">
           <div class="auth-panel-inner profile-edit-inner">
             <div class="mobile-back-row"><span>THE INNER CIRCLE</span><a href="{% url 'home:index' %}">← Return to arena</a></div>
             <div class="form-heading">
-              <span class="form-eyebrow">✦ &nbsp; PLAYER CONFIGURATION</span>
+              <span class="form-eyebrow"><img src="{% static 'assets/icons/sparkles.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> &nbsp; PLAYER CONFIGURATION</span>
               <h2>Shape your identity.</h2>
               <p>Update your gamer tag and profile. Your permanent player ID stays unchanged.</p>
             </div>
 
             <div class="profile-id-banner" aria-label="Permanent ePitch player ID">
               <div><span>PERMANENT PLAYER ID</span><strong>{{ profile.player_code }}</strong></div>
-              <span class="profile-lock">✦ LOCKED</span>
+              <span class="profile-lock"><img src="{% static 'assets/icons/shield.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> LOCKED</span>
               <small>This ID is generated and stored by ePitch. It cannot be edited or replaced.</small>
             </div>
 
@@ -94,7 +94,7 @@
                 <button class="auth-submit" type="submit">SAVE PROFILE <span>↗</span></button>
               </div>
             </form>
-            <div class="auth-security"><span>✧</span> YOUR PLAYER ID IS PERMANENT · YOUR PROFILE IS YOURS</div>
+            <div class="auth-security"><span><img src="{% static 'assets/icons/shield.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span> YOUR PLAYER ID IS PERMANENT · YOUR PROFILE IS YOURS</div>
           </div>
         </section>
       </div>
