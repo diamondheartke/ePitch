@@ -1,12 +1,75 @@
-{% extends 'base.html' %}
 {% load static %}
-{% block title %}Sign in — ePitch{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
-{% block content %}
-<div class="auth-page"><div class="auth-card"><p class="profile-kicker">WELCOME BACK</p><h1>Enter the arena.</h1><p class="auth-intro">Sign in to manage your player identity and join the ePitch community.</p>
-<form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="profile-errors">{{ form.non_field_errors }}</div>{% endif %}
-{% for field in form %}<div class="profile-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
-{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-<button class="profile-primary-button auth-submit" type="submit">Sign in <span>→</span></button></form>
-<p class="auth-switch">New to ePitch? <a href="{% url 'profiles:register' %}">Create an account</a></p></div></div>
-{% endblock %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070b">
+  <title>Return to the Realm — ePitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <div class="auth-brand">
+      <a href="{% url 'home:index' %}" aria-label="ePitch home"><img src="{% static 'assets/images/logos/epitch-logo-no-background.png' %}" alt="ePitch"></a>
+      <span>THE REALM IS RESERVED FOR THE FEARLESS</span>
+    </div>
+    <div class="auth-track-window" data-auth-window>
+      <div class="auth-track" data-auth-track>
+        <section class="arena-panel" aria-label="Welcome back to ePitch">
+          <div class="arena-image"></div><div class="arena-grain"></div>
+          <div class="arena-content">
+            <div class="arena-live"><i></i> THE GATES ARE OPEN <b>•</b> YOUR LEGACY CONTINUES</div>
+            <p class="arena-kicker">CHAMPIONS ARE NEVER FORGOTTEN.</p>
+            <h1>YOUR<br>THRONE <span>AWAITS.</span></h1>
+            <p class="arena-copy">The arena remembers your name. Return to the competition, reconnect with your rivals, and write the next chapter of your story.</p>
+            <div class="arena-tags"><span>RETURN</span><b>✦</b><span>COMPETE</span><b>✦</b><span>DOMINATE</span></div>
+            <div class="arena-bottom"><div class="arena-mark">eP<span>.</span></div><p>THE ARENA AWAITS.<br><strong>Your next chapter starts here.</strong></p></div>
+          </div>
+          <div class="arena-side-label">ePITCH / THE HOME OF THE UNFORGETTABLE</div>
+          <div class="arena-seal" aria-hidden="true">✦</div>
+        </section>
+        <section class="auth-panel" aria-label="Sign in to your ePitch account">
+          <div class="auth-panel-inner">
+            <div class="mobile-back-row"><span>THE INNER CIRCLE</span><a href="{% url 'home:index' %}">← Leave the gates</a></div>
+            <div class="form-heading">
+              <span class="form-eyebrow">✦ &nbsp; RE-ENTER THE INNER CIRCLE</span>
+              <h2>Welcome back.</h2>
+              <p>Your arena. Your rivals. Your story isn't over.</p>
+            </div>
+            <div class="auth-tabs" aria-label="Account access">
+              <a href="{% url 'profiles:register' %}">NEW CHALLENGER</a>
+              <span class="active">RETURNING PLAYER</span>
+            </div>
+            <form class="auth-form" method="post">
+              {% csrf_token %}
+              {% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+              {% for field in form %}
+                <label for="{{ field.id_for_label }}">{% if field.name == "username" %}YOUR GAMER TAG{% elif field.name == "password" %}ACCESS KEY{% else %}{{ field.label|upper }}{% endif %}</label>
+                <div class="profile-auth-field">{{ field }}</div>
+                {% if field.help_text %}<small class="auth-help">{{ field.help_text|safe }}</small>{% endif %}
+                {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              {% endfor %}
+              {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+              <button class="auth-submit" type="submit">ENTER THE ARENA <span>↗</span></button>
+              <p class="form-switch-copy">New to ePitch? <a href="{% url 'profiles:register' %}">Claim your place</a></p>
+            </form>
+            <div class="auth-security"><span>✧</span> YOUR IDENTITY IS PROTECTED · YOUR LEGACY IS YOURS</div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="mobile-view-controls" aria-label="Swipe between welcome and sign-in form">
+      <button type="button" class="view-arrow" data-auth-view="arena" aria-label="Show welcome card">←</button>
+      <div class="view-indicators"><button type="button" data-auth-view="arena" aria-label="Welcome card" class="active"></button><button type="button" data-auth-view="form" aria-label="Sign-in form"></button></div>
+      <span data-view-label>01 / 02 · THE GATES</span>
+      <button type="button" class="view-arrow" data-auth-view="form" aria-label="Show sign-in form">→</button>
+    </div>
+    <footer class="auth-footer"><span>© {% now "Y" %} ePitch</span><span>BUILT FOR THE BOLD. REMEMBERED BY THE GAME.</span><a href="{% url 'home:index' %}">RETURN TO THE OUTER WORLD ↗</a></footer>
+  </main>
+  <script src="{% static 'js/accounts/auth.js' %}" defer></script>
+</body>
+</html>
