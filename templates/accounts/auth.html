@@ -27,21 +27,21 @@
             <p class="arena-kicker">NOT EVERYONE IS BUILT FOR GREATNESS.</p>
             <h1>LEGENDS<br>ARE <span>FORGED.</span></h1>
             <p class="arena-copy">Beyond the noise. Beyond the ordinary. A realm where players become icons, rivals become history, and every match is a chance to leave your mark.</p>
-            <div class="arena-tags"><span>RISE</span><b>✦</b><span>CONQUER</span><b>✦</b><span>MAKE HISTORY</span></div>
+            <div class="arena-tags"><span>RISE</span><b><img src="{% static 'assets/icons/sparkles.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></b><span>CONQUER</span><b><img src="{% static 'assets/icons/sparkles.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></b><span>MAKE HISTORY</span></div>
             <div class="arena-bottom">
               <div class="arena-mark">eP<span>.</span></div>
               <p>THE ARENA AWAITS.<br><strong>Will your name echo?</strong></p>
             </div>
           </div>
           <div class="arena-side-label">ePITCH / THE HOME OF THE UNFORGETTABLE</div>
-          <div class="arena-seal" aria-hidden="true">✦</div>
+          <div class="arena-seal" aria-hidden="true"><img src="{% static 'assets/icons/sparkles.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></div>
         </section>
 
         <section class="auth-panel" aria-label="Account access">
           <div class="auth-panel-inner">
             <div class="mobile-back-row"><span>THE INNER CIRCLE</span><a href="{% url 'home:index' %}">← Leave the gates</a></div>
             <div class="form-heading">
-              <span class="form-eyebrow">✦ &nbsp; ACCESS THE INNER CIRCLE</span>
+              <span class="form-eyebrow"><img src="{% static 'assets/icons/sparkles.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"> &nbsp; ACCESS THE INNER CIRCLE</span>
               <h2>{% if active_form == "register" %}Claim your place.{% else %}The realm remembers.{% endif %}</h2>
               <p>{% if active_form == "register" %}Create your identity. Your legend starts with one move.{% else %}Your next chapter is waiting. Step back into your arena.{% endif %}</p>
             </div>
@@ -77,7 +77,7 @@
               <button class="auth-submit" type="submit">CLAIM YOUR PLACE <span>↗</span></button>
               <p class="form-switch-copy">Already have a player identity? <button type="button" data-auth-tab="login">Return to the realm</button></p>
             </form>
-            <div class="auth-security"><span>✧</span> YOUR IDENTITY IS PROTECTED · YOUR LEGACY IS YOURS</div>
+            <div class="auth-security"><span><img src="{% static 'assets/icons/shield.svg' %}" alt="" aria-hidden="true" style="display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.15em"></span> YOUR IDENTITY IS PROTECTED · YOUR LEGACY IS YOURS</div>
           </div>
         </section>
       </div>
